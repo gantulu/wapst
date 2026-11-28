@@ -13,16 +13,17 @@ The workflow validates the manifest, frontend JavaScript, repository tests, and 
 ## Required GitHub Pages setting
 The publishing source must be GitHub Actions for the workflow artifact to become the published site. The last user-confirmed setting was Deploy from a branch, branch main, folder /(root). This repository workflow cannot change the external Pages setting.
 
-Until Settings → Pages → Build and deployment → Source is changed to GitHub Actions, the repository's isolated public/ artifact is not guaranteed to be the live site. Do not treat deployment isolation as production-verified before checking the setting and published artifact.
+Until Settings → Pages → Build and deployment → Source is confirmed as GitHub Actions, the isolated public/ artifact is not proven to be the live site. The repository Pages workflow and GitHub's branch-based Pages build can both appear in Actions history; inspect the actual publishing source and published deployment before declaring isolation complete.
 
 Settings URL: https://github.com/gantulu/wapst/settings/pages
 
 ## Verification record
-Previous verified workflow runs:
-- Custom Pages workflow run 46165983844: success.
-- GitHub Pages build/deployment run 46165984111: success.
-
-Those runs predate the public/ deployment isolation change. A new successful run and a live-site check are required after this commit. A workflow success alone does not prove the browser-rendered site is correct.
+- Foundation Correction commit: d81c2d006e040cd175b1dae948ef6ca1e09b5384.
+- Custom Pages workflow run 46167692054: success.
+- Validation job: manifest validation, frontend JavaScript syntax, repository tests, and public-directory boundary all passed.
+- Uploaded artifact github-pages (artifact ID 15272222996) was downloaded and inspected. Its archive contains only the public website tree: index.html, sw.js, manifest.webmanifest, assets/, and src/. No docs/, supabase/, tests/, .github/, README.md, or package.json were present.
+- GitHub-generated branch Pages build run 46167691345 also completed successfully on the same commit. This is consistent with the last user-confirmed branch-based publishing setting and means the actual live publishing source still needs confirmation.
+- Browser-rendered live-site verification was not completed because the published URL could not be inspected through the available browser retrieval channel.
 
 ## Post-change checks
 1. Confirm Pages source is GitHub Actions in repository settings.

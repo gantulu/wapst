@@ -15,11 +15,16 @@
 - public/ contains runtime website files only. Repository docs, tests, Supabase source, and workflow files remain outside it.
 - GitHub Pages workflow uploads public/ only. GitHub Pages publishing source is an external repository setting and is not changed by this implementation.
 
-## Verification status
-Automated checks are defined in tests/frontend. Browser lifecycle, zoom behavior, artifact inspection, Pages source configuration, and live-site verification must be completed after the commit.
+## Verification record
+- Commit d81c2d006e040cd175b1dae948ef6ca1e09b5384 contains the final automated-test correction.
+- GitHub Actions validation passed: manifest, frontend JavaScript syntax, all repository tests, and public-directory boundary.
+- GitHub Pages workflow run 46167692054 completed successfully.
+- Artifact github-pages (ID 15272222996) was downloaded and inspected; it contains only the runtime website files from public/.
+- GitHub-generated branch Pages build run 46167691345 also completed successfully. Because the last user-confirmed Pages setting was branch main / root, actual live publishing source must still be confirmed.
+- Browser lifecycle, real-device zoom behavior, offline navigation, and published live-site rendering remain pending.
 
 ## Known limitations
 - Browser/OS zoom cannot be universally disabled or reliably normalized by a web application.
 - Device-pixel-ratio fallback is heuristic and can be affected by display/OS scaling changes.
-- Pages deployment isolation is not live until the repository Pages publishing source is configured for GitHub Actions and the new artifact is verified.
+- Pages deployment isolation is not live-verified until the repository Pages publishing source is confirmed as GitHub Actions and the published URL is checked.
 - No Supabase or Meta configuration, credentials, deployment, or database changes are included.
