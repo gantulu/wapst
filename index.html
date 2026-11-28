@@ -43,6 +43,17 @@
       background: var(--panel);
       box-shadow: var(--shadow);
     }
+    /* Zoom protection: obscure the complete interface while a zoom gesture/level is detected. */
+    html.zoom-protected::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 2147483647;
+      background: rgba(255, 255, 255, .08);
+      -webkit-backdrop-filter: blur(28px);
+      backdrop-filter: blur(28px);
+      pointer-events: auto;
+    }
     .sidebar {
       display: flex;
       min-width: 0;
@@ -163,6 +174,7 @@
       .avatar.purple { background: #453653; color: #dfc7f1; }
       .day-divider { background: #182229; }
       .messages { background-image: radial-gradient(rgba(255,255,255,.035) .7px, transparent .7px); }
+      html.zoom-protected::after { background: rgba(0, 0, 0, .08); }
     }
     @media (prefers-reduced-motion: no-preference) {
       .conversation, .icon-button { transition: background-color .15s ease; }
@@ -267,5 +279,42 @@
       </form>
     </section>
   </main>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const visualViewport = window.visualViewport;
+      const initialDpr = window.devicePixelRatio || 1;
+      const initialViewportScale = visualViewport ? visualViewport.scale : 1;
+      const tolerance = 0.015;
+      let frame = 0;
+
+      const setProtection = (active) => {
+        root.classList.toggle("zoom-protected", active);
+      };
+
+      const checkZoom = () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          const currentDpr = window.devicePixelRatio || 1;
+          const currentViewportScale = visualViewport ? visualViewport.scale : 1;
+          const pinchZoomed = Math.abs(currentViewportScale - initialViewportScale) > tolerance;
+          const browserZoomed = Math.abs(currentDpr - initialDpr) / initialDpr > tolerance;
+          setProtection(pinchZoomed || browserZoomed);
+        });
+      };
+
+      if (visualViewport) {
+        visualViewport.addEventListener("resize", checkZoom, { passive: true });
+        visualViewport.addEventListener("scroll", checkZoom, { passive: true });
+      }
+      window.addEventListener("resize", checkZoom, { passive: true });
+      window.addEventListener("orientationchange", () => {
+        window.setTimeout(checkZoom, 250);
+      }, { passive: true });
+
+      checkZoom();
+    })();
+  </script>
 </body>
 </html>
