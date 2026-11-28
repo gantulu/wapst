@@ -1,20 +1,31 @@
-# Responsive Design Specification
+# Mobile Layout Specification
 
-## Desktop
-- Standard WhatsApp Web two-pane pattern.
-- Sidebar fixed at 360px; conversation uses remaining width.
-- Header and composer remain fixed within conversation column.
-- Message history is independently scrollable.
+## Product scope
+WAPST is a mobile-only application. The product interface is designed for mobile viewport sizes and uses a single-column navigation model.
 
-## Mobile
-- Single-column navigation.
-- Chat list occupies viewport until a conversation is selected.
-- Selecting a conversation hides list and shows conversation; back returns to list.
-- Message history scrolls independently; composer stays at bottom.
-- Respect safe-area insets and virtual keyboard viewport.
+Desktop two-pane layout, desktop sidebar sizing, and desktop-specific responsive transformations are outside the approved product scope. A desktop browser is not a target UX that must be supported. Do not add desktop layout requirements or infer a desktop breakpoint from this specification.
 
-## App shell
-- html, body, and #app use 100% width/height.
-- #app is flex-column by default; desktop switches to row.
-- Child panels use min-height: 0 for nested scrolling.
-- Content regions use flex: 1 and overflow-y: auto.
+## Mobile navigation
+- The chat list occupies the available application viewport until a conversation is selected.
+- Selecting a conversation hides the chat list and displays the conversation view.
+- A back action returns from the conversation view to the chat list.
+- Navigation remains a single-column flow; do not display chat list and conversation side by side.
+
+## Conversation view
+- The message history is independently scrollable.
+- The composer remains at the bottom of the conversation view.
+- The header and composer remain available while the message history scrolls, subject to the mobile virtual keyboard and viewport behavior.
+- Respect device safe-area insets.
+
+## Application shell and scrolling
+- html, body, and #app use 100% width and height.
+- #app uses a flex-column layout.
+- The primary content region uses flex: 1.
+- Scrollable child regions use min-height: 0 where required to support nested flex scrolling.
+- Content regions own their intended overflow behavior; avoid accidental page-level scrolling.
+
+## Viewport behavior
+- Account for mobile browser viewport changes, including the virtual keyboard.
+- Use safe-area environment insets where needed.
+- Do not assume a fixed physical screen size or device model.
+- Do not introduce desktop-specific layout modes as a responsive enhancement; mobile-only is the approved product scope.
