@@ -15,8 +15,8 @@ Do not solve this by placing a key in JavaScript.
 - Meta app/WABA/phone number configuration.
 - Meta webhook subscription and live callback verification.
 - Graph API version selection and test-number validation.
-- GitHub Pages Settings source verification.
-- Successful Pages workflow run and deployed URL verification.
+- GitHub Pages publishing source still needs confirmation/change to GitHub Actions.
+- Custom Pages deployment action currently fails to retrieve the uploaded artifact even though the artifact is visible in the run's artifact list; a successful custom deployment remains unverified.
 
 ## Production messaging acceptance
 1. Operator access policy approved and threat-modelled.
@@ -27,4 +27,4 @@ Do not solve this by placing a key in JavaScript.
 6. Private media and Realtime policies pass.
 7. Frontend connected to real APIs; no demo data in production mode.
 8. End-to-end and abuse-case tests pass.
-9. Pages deployment and production backend health verified.
+9. GitHub Pages publishing source and deployment workflow verified.
