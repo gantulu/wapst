@@ -14,11 +14,19 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Validate manifest
-        run: python -m json.tool manifest.webmanifest > /dev/null
+        run: python -m json.tool public/manifest.webmanifest > /dev/null
       - name: Validate frontend JavaScript
-        run: find src -name '*.js' -print0 | xargs -0 -n1 node --check
+        run: find public/src -name '*.js' -print0 | xargs -0 -n1 node --check
       - name: Run repository tests
         run: node --test tests/frontend/*.test.mjs
+      - name: Validate public deployment boundary
+        run: |
+          test -f public/index.html
+          test -f public/sw.js
+          if find public -type f | grep -E '(^|/)(docs|supabase|tests|\.github)/|(^|/)(package\.json|README\.md)$'; then
+            echo "Internal repository files detected in public deployment directory."
+            exit 1
+          fi
   deploy:
     needs: validate
     runs-on: ubuntu-latest
@@ -36,7 +44,7 @@ jobs:
       - name: Upload static site
         uses: actions/upload-pages-artifact@v4
         with:
-          path: .
+          path: public
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

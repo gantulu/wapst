@@ -1,19 +1,33 @@
 # GitHub Pages Deployment
 
-## Intended configuration
+## Repository deployment contract
 - Repository: gantulu/wapst
-- Branch: main
-- Required publishing source: GitHub Actions
-- Static site root: repository root
-- No framework build or bundler.
+- Deployment branch: main
+- Public deployment directory: public/
+- Build system: static files; no framework build or bundler.
+- Workflow: .github/workflows/pages.yml
+- Artifact upload path: public/
 
-## Repository workflow
-`.github/workflows/pages.yml` validates JSON, JavaScript syntax and tests, uploads repository root, and invokes the official Pages deployment action. Permissions are limited to actions:read, contents:read, pages:write, id-token:write.
+The workflow validates the manifest, frontend JavaScript, repository tests, and public-directory boundary before uploading the Pages artifact. The deployment job uses actions/configure-pages, actions/upload-pages-artifact, and actions/deploy-pages with job-scoped permissions.
 
-## Latest verification
-- Static validation job passed on commit `079a9cce7bec0443430bf45a498f75fcc19ac16d`.
-- The custom `Deploy WAPST to GitHub Pages` workflow uploaded the `github-pages` artifact, but `actions/deploy-pages@v4` returned `No artifacts named "github-pages" were found`. Retrying the failed deployment job reproduced the error.
-- The GitHub-generated `dynamic/pages/pages-build-deployment` workflow completed successfully on the same commit. Its Jekyll build indicates the current Pages publishing source is still branch-based, not the required GitHub Actions source.
+## Required GitHub Pages setting
+The publishing source must be GitHub Actions for the workflow artifact to become the published site. The last user-confirmed setting was Deploy from a branch, branch main, folder /(root). This repository workflow cannot change the external Pages setting.
 
-## Required external verification
-Open repository Settings → Pages → Build and deployment. Confirm Source = GitHub Actions. The workflow file cannot change this repository setting. After the source is confirmed, re-run the custom workflow and verify the deployment URL.
+Until Settings → Pages → Build and deployment → Source is changed to GitHub Actions, the repository's isolated public/ artifact is not guaranteed to be the live site. Do not treat deployment isolation as production-verified before checking the setting and published artifact.
+
+Settings URL: https://github.com/gantulu/wapst/settings/pages
+
+## Verification record
+Previous verified workflow runs:
+- Custom Pages workflow run 46165983844: success.
+- GitHub Pages build/deployment run 46165984111: success.
+
+Those runs predate the public/ deployment isolation change. A new successful run and a live-site check are required after this commit. A workflow success alone does not prove the browser-rendered site is correct.
+
+## Post-change checks
+1. Confirm Pages source is GitHub Actions in repository settings.
+2. Confirm validation job passes.
+3. Inspect the uploaded artifact; it must contain only the contents of public/.
+4. Confirm the deployment job succeeds.
+5. Open https://gantulu.github.io/wapst/ and verify HTML, CSS, JavaScript, manifest, and Service Worker paths.
+6. Verify Service Worker scope is /wapst/ and offline navigation returns the app shell.

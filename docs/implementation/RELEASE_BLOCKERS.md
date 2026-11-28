@@ -15,8 +15,8 @@ Do not solve this by placing a key in JavaScript.
 - Meta app/WABA/phone number configuration.
 - Meta webhook subscription and live callback verification.
 - Graph API version selection and test-number validation.
-- GitHub Pages publishing source still needs confirmation/change to GitHub Actions.
-- Custom Pages deployment action currently fails to retrieve the uploaded artifact even though the artifact is visible in the run's artifact list; a successful custom deployment remains unverified.
+- GitHub Pages publishing source must be set to GitHub Actions to publish the isolated public/ artifact. The last user-confirmed setting was Deploy from a branch / main / /(root); no external setting change is included in this repository implementation.
+- New public/ deployment artifact and live-site isolation verification remain pending after the Foundation Correction commit.
 
 ## Production messaging acceptance
 1. Operator access policy approved and threat-modelled.
@@ -27,4 +27,4 @@ Do not solve this by placing a key in JavaScript.
 6. Private media and Realtime policies pass.
 7. Frontend connected to real APIs; no demo data in production mode.
 8. End-to-end and abuse-case tests pass.
-9. GitHub Pages publishing source and deployment workflow verified.
+9. GitHub Pages publishing source, artifact isolation, deployment, and browser rendering verified.
