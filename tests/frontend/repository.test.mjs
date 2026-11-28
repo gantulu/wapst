@@ -14,7 +14,10 @@ test("service worker precache entries exist", async () => {
   const match=source.match(/const APP_SHELL=\[([\s\S]*?)\];/);
   assert.ok(match);
   const paths=[...match[1].matchAll(/"([^"]+)"/g)].map(item=>item[1]);
-  for(const item of paths)assert.ok(existsSync(item.replace(/^\.\//,"")), `missing ${item}`);
+  for(const item of paths) {
+    const normalized=item==="."||item==="./" ? "." : item.replace(/^\.\//,"");
+    assert.ok(existsSync(normalized), `missing ${item}`);
+  }
 });
 test("frontend config has no privileged credential literal", async () => {
   const config=await readFile("src/core/config.js","utf8");
