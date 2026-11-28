@@ -1,0 +1,13 @@
+{
+  "id": "./",
+  "name": "WAPST Business",
+  "short_name": "WAPST",
+  "description": "WhatsApp Business Web Client",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f0f2f5",
+  "theme_color": "#075e54",
+  "icons": [{"src":"./assets/icons/wapst.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}

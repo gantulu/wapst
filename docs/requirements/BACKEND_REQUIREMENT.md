@@ -1,0 +1,12 @@
+# Backend Requirement
+- Supabase PostgreSQL, Edge Functions (Deno + TypeScript), Storage, Realtime.
+- One business, one WABA, one WhatsApp phone number.
+- No Supabase Auth, login, registration, or multi-tenant ownership.
+- Tables: app_settings, contacts, conversations, messages, message_templates, webhook_events, media_files.
+- RLS on every application table; no unrestricted anon/authenticated access.
+- Edge Functions own sensitive database and Meta operations.
+- Meta access token, app secret, verify token, phone number ID, WABA ID, Graph API version and service key remain server-side.
+- Webhook GET verifies token and returns challenge.
+- Webhook POST validates X-Hub-Signature-256 against raw body before JSON parsing.
+- Persist events idempotently; normalize inbound messages/statuses in a verified follow-up.
+- Message send remains fail-closed until operator access is approved.

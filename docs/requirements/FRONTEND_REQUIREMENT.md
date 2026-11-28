@@ -1,0 +1,12 @@
+# Frontend Requirement
+- Vanilla JavaScript ES Modules; no framework or bundler.
+- Public, no-login frontend.
+- Responsive desktop WhatsApp Web layout and mobile single-column layout.
+- Desktop sidebar 360px.
+- Simple composer; disabled until backend access contract is ready.
+- Light/dark theme; system preference by default and manual toggle.
+- App shell fills viewport; panels own their scrolling.
+- PWA manifest, Service Worker, app-shell cache, offline shell fallback.
+- IndexedDB for durable business data/pending operations only after data contract approval; never cache private messages in Cache Storage.
+- Never call Meta Graph API from browser.
+- No privileged credentials in frontend assets.

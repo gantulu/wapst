@@ -2,31 +2,32 @@
 
 WhatsApp Business Web Client.
 
-## AI Engineering Roles — Required Reading
+## Required engineering roles
+- [Frontend: Senior Vanilla Frontend Engineer & PWA Architect](docs/AI_ROLE.md)
+- [Backend: Senior Backend Engineer](docs/AI_ROLE_BACKEND.md)
 
-This repository uses two complementary engineering roles:
-
-1. **Frontend:** [Senior Vanilla Frontend Engineer & PWA Architect](docs/AI_ROLE.md)
-2. **Backend:** [Senior Backend Engineer](docs/AI_ROLE_BACKEND.md)
-
-Before performing any repository audit, analysis, planning, implementation, testing, or deployment-related work, AI agents and contributors must read both role documents and follow their responsibilities and boundaries.
-
-## Shared Engineering Rules
-
-- The shared PRD and approved requirements are authoritative.
-- Frontend and backend must coordinate through documented system and API contracts.
-- The frontend must not call Meta Graph API directly.
-- Meta credentials and administrative Supabase secrets must remain server-side.
-- Do not introduce unapproved frameworks, dependencies, endpoints, schemas, or architecture changes.
-- Preserve approved decisions and document proposed changes before implementation.
-- Repository, database, Supabase, secrets, and deployment changes require explicit user authorization.
-- Audit and recommendation tasks are read-only unless implementation is explicitly authorized.
-
-## Project Architecture
-
-- Frontend: HTML5, CSS3, Vanilla JavaScript (ES Modules), PWA.
+## Stack
+- Frontend: HTML5, CSS3, Vanilla JavaScript ES Modules, PWA.
 - Backend: Supabase PostgreSQL, Edge Functions (Deno + TypeScript), Storage, Realtime.
-- WhatsApp integration: official Meta WhatsApp Cloud API and Webhooks.
-- Hosting: GitHub Pages with the approved GitHub Actions deployment workflow.
+- Messaging: official Meta WhatsApp Cloud API and Webhooks.
+- Hosting: GitHub Pages from `main` using GitHub Actions.
 
-Read the role documents and the current PRD/requirements before changing any part of this architecture.
+## Start here
+1. [Product brief](docs/product/PRD.md)
+2. [Locked baseline](docs/requirements/BASELINE.md)
+3. [Responsive specification](docs/requirements/RESPONSIVE_DESIGN_SPECIFICATION.md)
+4. [System architecture](docs/architecture/SYSTEM_ARCHITECTURE.md)
+5. [API contract](docs/api/API_CONTRACT.md)
+6. [Roadmap and delivery status](docs/implementation/ROADMAP.md)
+7. [Release blockers](docs/implementation/RELEASE_BLOCKERS.md)
+
+## Local development
+Run a static server from the repository root, e.g. `python -m http.server 8080`. Open `http://localhost:8080`. Service Workers require localhost or HTTPS.
+
+## Security boundary
+The website is public and has no login, registration, or Supabase Auth. This does **not** make private business data or message-sending operations public. Application tables are RLS-enabled and direct `anon`/`authenticated` access is revoked. Sensitive operations remain disabled until an operator-access policy is approved and configured.
+
+Never commit Meta credentials, Supabase secret/service-role keys, or production secrets. Do not put privileged credentials in frontend assets.
+
+## Delivery state
+This commit provides the frontend shell, PWA foundation, database migration source, webhook receiver foundation, docs, tests, and GitHub Pages workflow. Live Supabase, Meta credentials, operator authorization, webhook subscription, and production messaging still require environment-specific setup and verification. See [release blockers](docs/implementation/RELEASE_BLOCKERS.md).
