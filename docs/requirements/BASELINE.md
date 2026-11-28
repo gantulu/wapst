@@ -8,13 +8,13 @@
 - No login, registration, Supabase Auth, multi-account, or multi-tenant.
 
 ## Layout and visual direction
-- Responsive desktop and mobile.
-- Desktop follows standard WhatsApp Web two-pane pattern.
-- Desktop sidebar width: 360px.
-- Mobile uses a single-column navigation flow.
+- **Mobile-only product UX.** The supported product interface is a single-column mobile experience.
+- Desktop two-pane layout, desktop sidebar sizing, and desktop-specific responsive behavior are not product requirements.
+- Keep navigation and conversation interaction in a single-column mobile flow.
 - Light and dark themes.
 - Simple message composer.
-- html/body/#app occupy 100% height; app root is a flex layout; content regions scroll independently.
+- html/body/#app occupy 100% height; app root is a flex-column layout; the primary content region expands and owns its intended scrolling behavior.
+- Respect mobile safe-area insets and virtual keyboard viewport behavior.
 - Palette anchors: #075E54, #25D366, #EFEAE2, #FFFFFF, #D9FDD3.
 - Arial/system sans-serif; 8–12px component radius.
 
@@ -31,4 +31,8 @@ Approved intent is to prevent zoom as far as browser behavior permits: viewport 
 - HTTP send acceptance is not delivery confirmation.
 
 ## Conflict resolution
-The latest explicit confirmation selects Vanilla JavaScript + PWA (baseline B). This supersedes the previous static-only frontend decision only for approved PWA behavior. Previously locked desktop/mobile, sidebar, theme, composer, and zoom requirements remain in force.
+- The latest explicit confirmation selects Vanilla JavaScript + PWA (baseline B). This supersedes the previous static-only frontend decision only for approved PWA behavior.
+- The approved product layout is mobile-only and single-column. This supersedes earlier desktop + mobile and desktop two-pane layout statements.
+- Desktop sidebar width and desktop-specific responsive layout are not active requirements.
+- Other approved theme, composer, application-shell, and zoom requirements remain in force unless explicitly changed.
+- If a future document conflicts with these decisions, follow the approved decision and resolve the document conflict before implementation; do not silently broaden product scope.
