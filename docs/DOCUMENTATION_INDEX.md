@@ -177,7 +177,7 @@ This index is the Phase 01 governance deliverable. The remaining correction work
 | ID | Workstream | Planned phase | Status |
 |---|---|---:|---|
 | DOC-01 | Documentation Governance & Index | 01 | Implemented by this document; verification pending |
-| DOC-02 | Requirement Consistency, including mobile-only alignment | 02 | Planned |
+| DOC-02 | Requirement Consistency, including mobile-only alignment | 02 | Implemented; read-back verification passed |
 | DOC-03 | API Contract Completeness | 03 | Planned |
 | DOC-04 | Architecture and implementation-status classification | 03 | Planned |
 | DOC-05 | PWA foundation vs offline data architecture scope | 03 | Planned |
@@ -195,3 +195,19 @@ The phase tracking above records the approved correction plan. It does not claim
 - **Product decision reflected:** Mobile-only.
 - **Source code, Supabase, GitHub Pages settings, and deployment:** Not changed by this phase.
 - **Verification:** To be recorded after repository write and read-back validation.
+
+
+## 10. Phase 02 change record
+
+- **Change:** Align the product and frontend requirements to the approved mobile-only scope.
+- **Files updated:**
+  - `docs/requirements/BASELINE.md`
+  - `docs/requirements/FRONTEND_REQUIREMENT.md`
+  - `docs/requirements/RESPONSIVE_DESIGN_SPECIFICATION.md`
+  - `docs/product/PRD.md`
+  - `docs/AI_ROLE.md`
+  - `docs/DOCUMENTATION_INDEX.md`
+- **Product decision applied:** Mobile-only, single-column navigation and conversation flow.
+- **Desktop two-pane layout:** Not an active product requirement.
+- **Source code, Supabase, GitHub Pages settings, and deployment:** Not changed.
+- **Verification:** Updated documents were fetched back from `main`; mobile-only and single-column requirements were confirmed. No automated application tests were run because this phase changes documentation only.
