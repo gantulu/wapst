@@ -44,8 +44,8 @@ test("Service Worker cache is namespaced and API requests bypass caching", async
   assert.match(source, /LEGACY_CACHE_NAMES = \["wapst-shell-v1"\]/);
   assert.match(source, /cache\.match\(request\)/);
   assert.doesNotMatch(source, /caches\.match\(/);
-  assert.match(source, /\/functions\/v1\//);
-  assert.match(source, /\/rest\/v1\//);
+  assert.ok(source.includes("\\/functions\\/v1\\/"));
+  assert.ok(source.includes("\\/rest\\/v1\\/"));
   assert.match(source, /!isApiRequest\(url\)/);
 });
 
