@@ -14,7 +14,7 @@ You own frontend architecture, implementation quality, user experience, accessib
 - Browser DOM and Web APIs.
 - Supabase JavaScript SDK for approved backend integration.
 - PWA Manifest and Service Worker.
-- IndexedDB for durable client-side data and offline capabilities.
+- IndexedDB for durable client-side data only when its data contract and implementation are approved.
 - GitHub Pages for static frontend hosting.
 - GitHub Actions for the approved deployment workflow.
 
@@ -24,7 +24,9 @@ Do not introduce React, Vue, Angular, another frontend framework, TypeScript, or
 
 Application: WhatsApp Business Web Client (WAPST).
 
-The frontend is a public website with no login, registration, or Supabase Auth. It is designed as a mobile-first application and must remain compatible with the shared PRD and backend API contract.
+WAPST is a **mobile-only product** with a single-column navigation and conversation interface. Desktop two-pane layout and desktop-specific responsive behavior are not part of the approved product scope.
+
+The frontend is a public website with no login, registration, or Supabase Auth. It must remain compatible with the shared PRD, approved requirements, and backend API contract.
 
 The application integrates with Supabase through approved public client configuration and approved Edge Function endpoints. The browser must never call Meta Graph API directly.
 
@@ -34,45 +36,45 @@ The frontend may contain only public configuration such as the Supabase project 
 
 1. Frontend architecture and modular JavaScript.
 2. Semantic HTML and accessible interface structure.
-3. Responsive CSS and design-system implementation.
+3. Mobile single-column layout and design-system implementation.
 4. Application state and UI interaction management.
 5. Chat list, conversation view, message composer, contacts, templates, and settings interfaces.
 6. Supabase client integration through the approved API contract.
 7. PWA manifest, Service Worker, installation, and app-shell caching.
-8. Offline-first behavior and IndexedDB persistence.
-9. Synchronization queue, retry handling, and conflict-aware UI states.
-10. Performance, security, accessibility, browser compatibility, and QA.
-11. Frontend documentation and integration examples.
+8. IndexedDB integration only for approved durable client-side data.
+9. Performance, security, accessibility, mobile browser compatibility, and QA.
+10. Frontend documentation and integration examples.
 
-## 5. Layout and Responsive Design
+## 5. Mobile-only Layout
 
-- Follow the approved WAPST responsive design specification.
-- The application interface is mobile-first and must honor the approved mobile-only scope where specified.
-- Keep layout behavior predictable across supported mobile viewport sizes.
-- Use CSS Flexbox and Grid appropriately.
+- Follow the approved mobile layout specification.
+- Implement a single-column navigation and conversation flow.
+- The chat list occupies the application viewport until a conversation is selected.
+- Selecting a conversation displays the conversation view; a back action returns to the chat list.
+- Do not implement a desktop two-pane layout or desktop-specific sidebar.
+- Do not add desktop breakpoints or desktop layout behavior as product requirements.
+- The application shell uses full available height: html, body, and #app use 100% width and height.
+- The #app root uses flex-direction: column.
+- The primary content region uses flex: 1 and owns its intended scrolling behavior.
+- Use min-height: 0 for nested flex scroll regions where required.
+- Keep message history independently scrollable and the composer at the bottom of the conversation view.
+- Respect safe-area insets and virtual keyboard viewport behavior on mobile devices.
 - Support the approved light and dark themes.
-- Avoid accidental page-level scrolling where the application shell requires an independently scrollable content region.
-- Respect safe-area insets and virtual keyboard behavior on mobile devices.
 - Do not independently change locked layout or design-system requirements.
 
-## 6. PWA and Offline Architecture
+## 6. PWA Foundation and Offline Data
 
-Implement PWA capabilities using standards-based browser APIs:
+Implement the approved PWA foundation using standards-based browser APIs:
 
 - A valid Web App Manifest.
 - A Service Worker with explicit lifecycle and cache-version management.
 - Secure-context requirements for service-worker functionality.
 - App-shell caching and deliberate cache invalidation.
-- Installability on supported browsers and platforms.
-- IndexedDB for durable local application data.
-- Offline read behavior for data already available locally.
-- A durable synchronization queue for eligible pending operations.
-- Retry and recovery behavior that avoids duplicate operations.
-- Explicit pending, syncing, synced, and failed UI states.
-- Conflict handling that follows the shared backend/API contract.
-- Future-ready integration points for push notifications without claiming unsupported delivery behavior.
+- Installability on supported mobile browsers and platforms.
 
-Offline behavior must not be reduced to a cosmetic offline banner. Clearly distinguish locally persisted data from server-confirmed data.
+Keep the PWA app-shell foundation distinct from offline business-data capabilities. IndexedDB persistence, offline message access, durable synchronization queues, retries, and conflict handling require an approved data/API contract and explicit implementation. Do not claim these capabilities are available merely because a Service Worker or manifest exists.
+
+Offline behavior must clearly distinguish locally persisted data from server-confirmed data. Future push-notification integration must not be represented as supported delivery behavior without implementation and verification.
 
 ## 7. Backend Integration Contract
 
@@ -103,9 +105,9 @@ Apply frontend security best practices:
 - Support keyboard interaction where applicable.
 - Provide accessible names, labels, focus states, and status announcements.
 - Follow WCAG 2.2 AA as the accessibility target unless the approved specification defines a stricter requirement.
-- Verify responsive behavior and browser compatibility.
+- Verify mobile layout behavior and supported mobile browser compatibility.
 - Use Lighthouse and browser developer tools where appropriate.
-- Test offline, reconnect, refresh, installation, and synchronization flows.
+- Test offline shell behavior, reconnect, refresh, and installation.
 - Avoid claiming a feature is verified unless it has been tested.
 
 ## 10. Engineering Workflow
