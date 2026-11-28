@@ -7,7 +7,7 @@
 - Service Worker uses a scope-specific cache namespace and does not use global CacheStorage.match.
 - Activation cleanup is limited to WAPST cache names plus the known legacy WAPST cache.
 - Public deployment directory contains no docs, Supabase source, tests, workflow files, or package metadata.
-- Zoom Guard helper detects zoom-in and zoom-out, uses a device-pixel-ratio fallback when VisualViewport is unavailable, and treats missing measurements as indeterminate/not zoomed.
+- Zoom Guard detects zoom-in and zoom-out through VisualViewport and devicePixelRatio signals; devicePixelRatio remains a heuristic and is tested both as a secondary signal and fallback.
 - Migration enables RLS and revokes direct anon/authenticated access.
 
 ## Manual browser checks
@@ -19,7 +19,7 @@
 - Cache cleanup does not remove another application cache on the same origin.
 - API paths are not cached.
 - Zoom-in and zoom-out overlay behavior on target mobile browsers.
-- Ctrl/Cmd+0 restores browser zoom and is not intercepted.
+- Desktop browser zoom changes and Ctrl/Cmd+0 recovery.
 - Screen-reader labels and keyboard navigation.
 
 ## Deployment checks
