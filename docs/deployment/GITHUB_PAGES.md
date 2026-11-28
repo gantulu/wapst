@@ -18,11 +18,11 @@ Until Settings → Pages → Build and deployment → Source is confirmed as Git
 Settings URL: https://github.com/gantulu/wapst/settings/pages
 
 ## Verification record
-- Foundation Correction commit: d81c2d006e040cd175b1dae948ef6ca1e09b5384.
-- Custom Pages workflow run 46167692054: success.
-- Validation job: manifest validation, frontend JavaScript syntax, repository tests, and public-directory boundary all passed.
-- Uploaded artifact github-pages (artifact ID 15272222996) was downloaded and inspected. Its archive contains only the public website tree: index.html, sw.js, manifest.webmanifest, assets/, and src/. No docs/, supabase/, tests/, .github/, README.md, or package.json were present.
-- GitHub-generated branch Pages build run 46167691345 also completed successfully on the same commit. This is consistent with the last user-confirmed branch-based publishing setting and means the actual live publishing source still needs confirmation.
+- Final Foundation Correction code commit: 76cc8d531b4fa44aafc4d64bb8e186c068aefc0c.
+- Custom Pages workflow run 46167876897: success.
+- Validation job: manifest validation, frontend JavaScript syntax, repository tests (including bidirectional Zoom Guard and devicePixelRatio tests), and public-directory boundary all passed.
+- Uploaded artifact github-pages (artifact ID 15271813794) was downloaded and inspected. Its archive contains only the public website tree: index.html, sw.js, manifest.webmanifest, assets/, and src/. No docs/, supabase/, tests/, .github/, README.md, or package.json were present.
+- GitHub-generated branch Pages build run 46167876623 also completed successfully on the same commit. This is consistent with the last user-confirmed branch-based publishing setting and means the actual live publishing source still needs confirmation.
 - Browser-rendered live-site verification was not completed because the published URL could not be inspected through the available browser retrieval channel.
 
 ## Post-change checks

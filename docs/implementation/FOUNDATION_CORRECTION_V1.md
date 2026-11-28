@@ -16,12 +16,11 @@
 - GitHub Pages workflow uploads public/ only. GitHub Pages publishing source is an external repository setting and is not changed by this implementation.
 
 ## Verification record
-- Commit d81c2d006e040cd175b1dae948ef6ca1e09b5384 contains the initial Foundation Correction implementation and passing automated checks.
-- GitHub Actions validation passed: manifest, frontend JavaScript syntax, repository tests, and public-directory boundary.
-- GitHub Pages workflow run 46167692054 completed successfully.
-- Artifact github-pages (ID 15272222996) was downloaded and inspected; it contains only the runtime website files from public/.
-- GitHub-generated branch Pages build run 46167691345 also completed successfully. Because the last user-confirmed Pages setting was branch main / root, actual live publishing source must still be confirmed.
-- The additional zoom signal hardening is covered by regression tests in the current branch; the latest run must pass before acceptance.
+- Final Foundation Correction code commit: 76cc8d531b4fa44aafc4d64bb8e186c068aefc0c.
+- GitHub Actions validation passed: manifest, frontend JavaScript syntax, all repository tests including Zoom Guard bidirectional/DPR cases, and public-directory boundary.
+- GitHub Pages workflow run 46167876897 completed successfully.
+- Artifact github-pages (ID 15271813794) was downloaded and inspected; it contains only the runtime website files from public/.
+- GitHub-generated branch Pages build run 46167876623 also completed successfully. Because the last user-confirmed Pages setting was branch main / root, actual live publishing source must still be confirmed.
 - Browser lifecycle, real-device zoom behavior, offline navigation, and published live-site rendering remain pending.
 
 ## Known limitations
