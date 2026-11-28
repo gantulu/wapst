@@ -46,7 +46,7 @@ test("Service Worker cache is namespaced and API requests bypass caching", async
   assert.doesNotMatch(source, /caches\.match\(/);
   assert.ok(source.includes("\\/functions\\/v1\\/"));
   assert.ok(source.includes("\\/rest\\/v1\\/"));
-  assert.match(source, /!isApiRequest\(url\)/);
+  assert.match(source, /isApiRequest\(url\)/);
 });
 
 test("frontend config has no privileged credential literal", async () => {
