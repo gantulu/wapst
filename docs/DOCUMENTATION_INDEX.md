@@ -176,11 +176,11 @@ This index is the Phase 01 governance deliverable. The remaining correction work
 
 | ID | Workstream | Planned phase | Status |
 |---|---|---:|---|
-| DOC-01 | Documentation Governance & Index | 01 | Implemented by this document; verification pending |
+| DOC-01 | Documentation Governance & Index | 01 | Implemented; read-back verification passed |
 | DOC-02 | Requirement Consistency, including mobile-only alignment | 02 | Implemented; read-back verification passed |
-| DOC-03 | API Contract Completeness | 03 | Planned |
-| DOC-04 | Architecture and implementation-status classification | 03 | Planned |
-| DOC-05 | PWA foundation vs offline data architecture scope | 03 | Planned |
+| DOC-03 | API Contract Completeness | 03 | Implemented; read-back verification pending |
+| DOC-04 | Architecture and implementation-status classification | 03 | Implemented; read-back verification pending |
+| DOC-05 | PWA foundation vs offline data architecture scope | 03 | Implemented; read-back verification pending |
 | DOC-06 | Deployment verification documentation | 05 | Planned |
 | DOC-07 | Database schema completeness | 04 | Planned |
 | DOC-08 | Requirement and implementation traceability | 05 | Planned |
@@ -211,3 +211,20 @@ The phase tracking above records the approved correction plan. It does not claim
 - **Desktop two-pane layout:** Not an active product requirement.
 - **Source code, Supabase, GitHub Pages settings, and deployment:** Not changed.
 - **Verification:** Updated documents were fetched back from `main`; mobile-only and single-column requirements were confirmed. No automated application tests were run because this phase changes documentation only.
+
+
+## 11. Phase 03 change record
+
+- **Change:** Align frontend/backend/system architecture, data-flow documentation, and the API contract with the current repository implementation.
+- **Files updated:**
+  - `docs/architecture/FRONTEND_ARCHITECTURE.md`
+  - `docs/architecture/BACKEND_ARCHITECTURE.md`
+  - `docs/architecture/SYSTEM_ARCHITECTURE.md`
+  - `docs/architecture/DATA_FLOW.md`
+  - `docs/api/API_CONTRACT.md`
+  - `docs/AI_ROLE_BACKEND.md`
+  - `docs/DOCUMENTATION_INDEX.md`
+- **Key clarifications:** frontend source is under `public/`; current frontend is preview-only; webhook is a signed raw-event receipt/deduplication foundation; `send-message` remains fail-closed; private APIs, normalization, private Storage/Realtime access, and IndexedDB data synchronization are not implemented.
+- **PWA boundary:** static app-shell caching is distinguished from offline business-data storage and synchronization.
+- **Source code, SQL migrations, Supabase remote configuration/secrets, GitHub Pages settings, and deployment:** Not changed by this phase.
+- **Verification:** Read-back verification is pending. No application tests or deployment were run because this phase changes documentation only.
