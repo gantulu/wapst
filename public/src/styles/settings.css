@@ -28,3 +28,8 @@
 .settings-status.is-configured { color: #176b42; background: #def7e8; }
 .settings-link { color: var(--accent, #075e54); font-size: 13px; text-decoration: none; }
 .settings-link:hover { text-decoration: underline; }
+
+.settings-theme-actions{display:flex;gap:8px}
+.settings-theme-button,.settings-reset-button{border:1px solid var(--border);border-radius:9px;padding:9px 12px;background:var(--surface-soft);color:var(--text);font-size:12px;cursor:pointer}
+.settings-theme-button[aria-pressed="true"]{border-color:var(--green);color:var(--green);background:color-mix(in srgb,var(--green) 10%,var(--surface))}
+.settings-reset-button{width:100%;border-color:#d58a8a;color:#b34b4b;background:transparent}
