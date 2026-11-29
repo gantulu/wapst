@@ -2,7 +2,7 @@
 
 > **Document:** Consolidated Engineering Master Prompt
 > **Version:** 1.1
-> **Status:** Approved baseline; implementation instructions are subject to explicit task authorization
+> **Status:** In Review — pending explicit user acceptance; implementation instructions are subject to explicit task authorization
 > **Repository:** `gantulu/wapst`
 > **Product:** WAPST — WhatsApp Business Web Client / Progressive Web Application
 > **Supersedes:** The standalone operating instructions previously maintained in `AI_ROLE.md` and `AI_ROLE_BACKEND.md`
@@ -559,9 +559,94 @@ At the start of a new WAPST task:
 **This Master Prompt V1.1 is the consolidated AI engineering instruction baseline for WAPST. It does not authorize any implementation by itself.**
 
 
+
 ---
 
-## 19. Master Prompt V1.1 requirement traceability (MP-01–MP-07)
+## 19. Frontend runtime security and operational resilience
+
+### 19.1 Public client configuration
+
+The frontend may contain only intentionally public configuration required by the approved client integration, such as the Supabase project URL and Publishable Key. These values are identifiers/configuration, not authorization credentials. Never include service-role keys, Meta access tokens, app secrets, verify tokens, operator credentials, or other privileged secrets in frontend source, build artifacts, browser storage, source maps, or logs.
+
+### 19.2 Content Security Policy
+
+Apply the approved Content Security Policy (CSP) and deployment constraints. The policy must be compatible with the actual static frontend, required Supabase endpoints, and approved browser integrations. Do not weaken or remove CSP directives merely to make an unapproved script or remote dependency work. Any policy change must be reviewed against the deployed asset and connection requirements and must not authorize unsafe inline script or broad wildcard access without explicit security justification and approval.
+
+### 19.3 Network and API failure handling
+
+Frontend API clients must handle, at minimum:
+- Network failures and loss of connectivity.
+- Request timeouts and aborted requests.
+- Authentication or authorization failures returned by the approved backend contract.
+- Rate limiting and retry-after behavior when defined by the contract.
+- Structured backend error envelopes and unknown/unexpected errors.
+- Duplicate submission and uncertain request outcomes where idempotency is part of the contract.
+
+Show safe, actionable user feedback without exposing stack traces, provider payloads, secrets, or internal diagnostics. Retry only when the contract and operation semantics make retry safe. Do not retry an outbound send blindly when the result is uncertain.
+
+### 19.4 Future push notifications
+
+Push notification capability is not implied by PWA installability, a manifest, or Service Worker registration. Do not represent push notifications as supported until subscription management, permission UX, server-side delivery, lifecycle, privacy, security, and end-to-end verification have been explicitly designed, approved, implemented, and tested.
+
+---
+
+## 20. Historical backend implementation snapshot
+
+This section preserves a dated repository snapshot from the pre-consolidation backend AI Role. It is historical evidence, not a live status dashboard and not proof of current source or remote deployment.
+
+**Snapshot reference:** repository `gantulu/wapst`, branch `main`, commit `103b49763fc98676d4aacf501fd0916473418a35`, observed 2026-11-29. Re-fetch current files and remote environment before relying on any item (MP-01).
+
+| Capability at snapshot | Historical observation |
+|---|---|
+| Initial seven-table SQL migration | Present in repository; remote application not verified |
+| RLS baseline | Defined in migration source; migration included revocation of direct anon/authenticated table access |
+| `whatsapp-webhook` GET verification | Implemented in repository source |
+| `whatsapp-webhook` signed POST receipt | Raw-body signature validation and raw-body hash deduplication present in source |
+| Inbound message/status normalization | Not implemented at snapshot |
+| `send-message` | Deliberately fail-closed; POST returned HTTP 503 |
+| Conversation/contact/media/template APIs | Not implemented at snapshot |
+| Private Storage access | Not enabled/verified at snapshot |
+| Private Realtime access | Not enabled at snapshot |
+| Supabase function deployment and secrets | Not verified at snapshot |
+
+These statements must not be repeated as current facts without a fresh repository and environment audit. In particular, source existence does not prove migration application, function deployment, secret configuration, Storage policy, Realtime policy, or live behavior.
+
+---
+
+## 21. Initial database inventory reference
+
+The initial migration snapshot described in Section 20 defined these seven application tables:
+
+1. `app_settings`
+2. `contacts`
+3. `conversations`
+4. `messages`
+5. `message_templates`
+6. `webhook_events`
+7. `media_files`
+
+This list is an inventory reference, not a replacement for migration SQL or a guarantee that the current schema remains unchanged. For any schema task, re-read all current migration files and inspect constraints, indexes, foreign keys and delete actions, RLS, grants, JSONB validation, triggers, Storage policies, and Realtime configuration. The SQL migration history remains the implementation source of truth. Remote migration state must be verified separately.
+
+---
+
+## 22. Terminology and implementation-state definitions
+
+Use the following terms consistently:
+
+- **Public frontend:** browser-delivered application code and configuration that any visitor can inspect; it is not a trusted operator identity.
+- **Operator authorization:** server-enforced permission for a human operator to access private business data or perform privileged operations.
+- **Webhook receipt:** validation and durable capture of a provider callback; it does not imply domain processing.
+- **Event processing:** validated transformation of a received event into durable domain effects.
+- **Provider acceptance:** a provider response indicating acceptance of a request; it does not prove message delivery or read.
+- **App shell:** static resources required to load the application interface; it is distinct from offline business data.
+- **Historical snapshot:** dated evidence tied to a specific repository ref; it must be revalidated before use as current state.
+
+When a term is defined in an approved domain contract, use that contract's definition for the relevant domain and update this glossary if needed.
+
+
+---
+
+## 23. Master Prompt V1.1 requirement traceability (MP-01–MP-07)
 
 | Requirement ID | Approved requirement | Consolidated sections | Enforcement rule |
 |---|---|---|---|
