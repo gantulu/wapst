@@ -12,6 +12,8 @@ Read **AI_MASTER_PROMPT.md** as the authoritative operating instruction. The rel
 - Section 6 — Operator Authorization and Security Gate
 - Section 7 — Webhook Reliability and Event Processing
 - Section 8 — Messaging, Status, and Media Architecture
+- Section 20 — Historical Backend Implementation Snapshot
+- Section 21 — Initial Database Inventory Reference
 - Section 10 — GitHub, Deployment, and Environment Governance
 - Section 11 — Verification Evidence
 - Section 12 — Engineering Workflow and Approval Gates
