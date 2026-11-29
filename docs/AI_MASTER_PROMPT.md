@@ -2,7 +2,7 @@
 
 > **Document:** Consolidated Engineering Master Prompt
 > **Version:** 1.1
-> **Status:** In Review — pending explicit user acceptance; implementation instructions are subject to explicit task authorization
+> **Status:** Approved — explicitly accepted and locked by the repository owner on 2026-11-29; implementation instructions remain subject to explicit task authorization
 > **Repository:** `gantulu/wapst`
 > **Product:** WAPST — WhatsApp Business Web Client / Progressive Web Application
 > **Supersedes:** The standalone operating instructions previously maintained in `AI_ROLE.md` and `AI_ROLE_BACKEND.md`
