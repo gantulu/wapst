@@ -12,12 +12,13 @@
 <link rel="stylesheet" href="./src/styles/tokens.css">
 <link rel="stylesheet" href="./src/styles/app.css">
 <link rel="stylesheet" href="./src/styles/settings.css">
+<link rel="stylesheet" href="./src/styles/features.css">
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="module" src="./src/app/bootstrap.js"></script>
 </head>
 <body>
 <div id="app" class="app-shell">
-  <aside id="sidebar" class="sidebar" aria-label="Daftar percakapan">
+  <aside id="sidebar" class="sidebar" aria-label="Panel percakapan dan kontak">
     <header class="sidebar-header">
       <div class="brand"><span class="brand-mark" aria-hidden="true">W</span><span>WAPST</span></div>
       <div class="header-actions">
@@ -26,32 +27,39 @@
       </div>
     </header>
     <div class="connection-strip" id="connection-status" role="status">Mode preview · Backend belum dikonfigurasi</div>
-    <div class="search-wrap"><label class="sr-only" for="chat-search">Cari percakapan</label><input id="chat-search" type="search" placeholder="Cari atau mulai chat baru" autocomplete="off"></div>
-    <nav class="sidebar-tabs" aria-label="Navigasi">
-      <button class="tab is-active" type="button" aria-current="page">Semua</button>
-      <button class="tab" type="button" disabled>Belum dibaca</button>
-      <button class="tab" type="button" disabled>Favorit</button>
+    <div class="sidebar-tabs" aria-label="Bagian aplikasi">
+      <button class="tab is-active" id="show-chats" type="button" aria-pressed="true">Chat</button>
+      <button class="tab" id="show-contacts" type="button" aria-pressed="false">Kontak</button>
+    </div>
+    <div class="search-wrap"><label class="sr-only" for="chat-search">Cari percakapan atau kontak</label><input id="chat-search" type="search" placeholder="Cari percakapan" autocomplete="off"></div>
+    <div class="section-toolbar"><strong id="section-title">Percakapan</strong><button id="add-contact-button" type="button" hidden>+ Kontak</button></div>
+    <nav id="chat-filters" class="sidebar-tabs" aria-label="Filter percakapan">
+      <button class="tab is-active" type="button" data-filter="all" aria-pressed="true">Semua</button>
+      <button class="tab" type="button" data-filter="unread" aria-pressed="false">Belum dibaca</button>
+      <button class="tab" type="button" data-filter="favorites" aria-pressed="false">Favorit</button>
     </nav>
-    <section id="chat-list" class="chat-list" aria-label="Percakapan contoh"></section>
+    <section id="chat-list" class="chat-list" aria-label="Daftar percakapan"></section>
+    <section id="contacts-view" class="contact-list" aria-label="Daftar kontak" hidden></section>
     <footer class="sidebar-footer">WAPST <span>Business Web Client</span></footer>
   </aside>
   <main id="conversation" class="conversation" aria-label="Percakapan">
     <header class="conversation-header">
-      <button id="back-button" class="icon-button back-button" type="button" aria-label="Kembali ke daftar chat">‹</button>
+      <button id="back-button" class="icon-button back-button" type="button" aria-label="Kembali ke daftar">‹</button>
       <div class="avatar avatar-large" id="active-avatar">W</div>
       <div class="conversation-identity"><strong id="active-name">Pilih percakapan</strong><span id="active-presence">Preview lokal</span></div>
       <div class="header-actions"><button class="icon-button" type="button" aria-label="Cari dalam chat" disabled>⌕</button><button class="icon-button" type="button" aria-label="Menu chat" disabled>⋮</button></div>
     </header>
+    <div class="local-message-notice" id="local-message-notice" hidden>Pesan hanya tersimpan di perangkat ini. Belum dikirim ke WhatsApp.</div>
     <div class="message-area" id="message-area">
-      <div class="welcome-panel" id="welcome-panel"><div class="welcome-logo">W</div><h1>WAPST Business</h1><p>Pilih percakapan untuk melihat tampilan pesan.</p><small>Data pada mode preview adalah data contoh, bukan data WhatsApp aktual.</small></div>
+      <div class="welcome-panel" id="welcome-panel"><div class="welcome-logo">W</div><h1>WAPST Business</h1><p>Pilih percakapan untuk melihat riwayat pesan.</p><small>Mode preview menggunakan data contoh dan penyimpanan lokal. Tidak terhubung ke WhatsApp.</small></div>
       <div class="message-list" id="message-list" aria-live="polite"></div>
     </div>
     <form id="composer" class="composer" autocomplete="off">
       <label class="sr-only" for="message-input">Tulis pesan</label>
-      <input id="message-input" type="text" placeholder="Backend belum siap — pengiriman dinonaktifkan" disabled>
-      <button class="send-button" type="submit" disabled aria-label="Kirim pesan">➤</button>
+      <input id="message-input" type="text" placeholder="Pilih percakapan untuk mulai" disabled maxlength="4096">
+      <button class="send-button" type="submit" disabled aria-label="Simpan pesan demo">➤</button>
     </form>
-    <div class="conversation-footer">Preview UI · Pengiriman pesan belum diaktifkan</div>
+    <div class="conversation-footer">Mode demo · Pengiriman WhatsApp belum diaktifkan</div>
   </main>
 </div>
 <div id="zoom-guard" class="zoom-guard" aria-live="assertive" aria-hidden="true"><div class="zoom-guard-card"><strong>Zoom tidak didukung</strong><span>Kembalikan tampilan browser ke ukuran normal untuk melanjutkan.</span></div></div>
