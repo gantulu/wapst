@@ -68,3 +68,29 @@ test("Pages workflow uploads only public directory and validates its boundary", 
   assert.match(workflow, /find public\/src/);
   assert.doesNotMatch(workflow, /path: \./);
 });
+
+test("chat and contact controls are present in the static frontend", async () => {
+  const html = await readFile("public/index.html", "utf8");
+  const app = await readFile("public/src/app/bootstrap.js", "utf8");
+  const contacts = await readFile("public/src/features/contacts/contact-store.js", "utf8");
+  assert.match(html, /id="show-chats"/);
+  assert.match(html, /id="show-contacts"/);
+  assert.match(html, /id="chat-filters"/);
+  assert.match(html, /id="composer"/);
+  assert.match(app, /data-filter/);
+  assert.match(app, /showContactDialog/);
+  assert.match(app, /local-only/);
+  assert.match(contacts, /export function saveContact/);
+  assert.match(contacts, /export function deleteContact/);
+  assert.doesNotMatch(app, /from ["']react["']/i);
+});
+
+test("new frontend modules and styles are included in offline app shell", async () => {
+  const sw = await readFile("public/sw.js", "utf8");
+  for (const path of [
+    "./src/features/contacts/contact-store.js",
+    "./src/features/settings/settings-panel.js",
+    "./src/styles/settings.css",
+    "./src/styles/features.css"
+  ]) assert.ok(sw.includes(path), "missing offline shell asset: " + path);
+});
