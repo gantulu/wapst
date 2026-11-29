@@ -9,6 +9,7 @@ Read **AI_MASTER_PROMPT.md** as the authoritative operating instruction. The rel
 
 - Section 2 — Engineering Team and Responsibilities
 - Section 4 — Frontend Engineering Role
+- Section 19 — Frontend Runtime Security and Operational Resilience
 - Section 10 — GitHub, Deployment, and Environment Governance
 - Section 11 — Verification Evidence
 - Section 12 — Engineering Workflow and Approval Gates
