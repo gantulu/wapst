@@ -21,11 +21,11 @@ const APP_SHELL_PATHS = [
 ];
 const APP_SHELL_URL = new URL("./index.html", self.registration.scope).href;
 const API_PATH_PATTERNS = [
-  /\\/functions\\/v1\\//,
-  /\\/rest\\/v1\\//,
-  /\\/storage\\/v1\\//,
-  /\\/realtime\\/v1\\//,
-  /\\/api\\//
+  /\/functions\/v1\//,
+  /\/rest\/v1\//,
+  /\/storage\/v1\//,
+  /\/realtime\/v1\//,
+  /\/api\//
 ];
 function isApiRequest(url) { return API_PATH_PATTERNS.some(pattern => pattern.test(url.pathname)); }
 function isWithinScope(url) { return url.pathname.startsWith(new URL(self.registration.scope).pathname); }
