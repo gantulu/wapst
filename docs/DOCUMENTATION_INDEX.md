@@ -24,8 +24,8 @@ Recommended reading order:
 7. [API Contract](api/API_CONTRACT.md), [Database Schema](database/DATABASE_SCHEMA.md), and [Security Architecture](security/SECURITY_ARCHITECTURE.md) — implementation contracts.
 8. [Deployment Guide](deployment/GITHUB_PAGES.md), [Roadmap](implementation/ROADMAP.md), and [Release Blockers](implementation/RELEASE_BLOCKERS.md) — delivery and operational status.
 9. [Test Plan](testing/TEST_PLAN.md) — verification strategy and evidence.
-10. [WAPST Engineering Master Prompt V1.1](AI_MASTER_PROMPT.md) — consolidated AI engineering roles, governance, security gates, workflow, and verification.
-11. [Frontend AI Role](AI_ROLE.md) and [Backend AI Role](AI_ROLE_BACKEND.md) — compatibility pointers to the consolidated Master Prompt.
+10. [WAPST Engineering Master Prompt V1.1](AI_MASTER_PROMPT.md) — single authoritative source for AI engineering roles, governance, security gates, workflow, and verification.
+11. [Frontend AI Role](AI_ROLE.md) and [Backend AI Role](AI_ROLE_BACKEND.md) — non-normative compatibility pointers to the relevant Master Prompt sections.
 
 For a focused task, read this index and then the relevant domain documents. Do not assume that reading an AI role document alone establishes product requirements or proves implementation status.
 
@@ -66,8 +66,9 @@ Documents have different responsibilities. A lower-level document must not silen
 | 5 | API, database, and security contracts | Detailed interface, persistence, and security behavior |
 | 6 | Deployment and implementation documents | Delivery approach, implementation state, blockers, and verification records |
 | 7 | Test plan and test evidence | Verification method and evidence; tests do not independently authorize scope changes |
-| 8 | AI role documents | Instructions and responsibilities for AI agents; they do not override approved product or technical requirements |
-| 9 | README and this index | Navigation and governance summary; links and summaries do not replace source documents |
+| 8 | [AI Engineering Master Prompt](AI_MASTER_PROMPT.md) | Single source for AI engineering roles, workflow, security gates, and change governance; subordinate to approved product/domain requirements |
+| 9 | [AI Role compatibility pointers](AI_ROLE.md, AI_ROLE_BACKEND.md) | Navigation-only pointers; no independent normative authority |
+| 10 | README and this index | Navigation and governance summary; links and summaries do not replace source documents |
 
 ### Conflict handling
 
@@ -111,7 +112,7 @@ Document lifecycle status and feature implementation status are separate concept
 
 | Document | Primary responsibility | Source-of-truth boundary |
 |---|---|---|
-| `AI_MASTER_PROMPT.md` | Consolidated frontend/backend AI roles, workflow, security gates, and engineering governance | Single source for AI operating instructions; subordinate to approved requirements |
+| `AI_MASTER_PROMPT.md` | Consolidated frontend/backend AI roles, workflow, security gates, and engineering governance | Single source for AI operating instructions; subordinate to approved requirements; pending explicit acceptance while under review |
 | `AI_ROLE.md` | Compatibility pointer to the frontend sections of the Master Prompt | No independent normative authority |
 | `AI_ROLE_BACKEND.md` | Compatibility pointer to the backend sections of the Master Prompt | No independent normative authority |
 | `product/PRD.md` | Product goals, user needs, and product scope | Product intent |
@@ -236,6 +237,7 @@ The phase tracking above records the approved correction plan. It does not claim
 
 - **Change:** Consolidate the frontend and backend AI role instructions into one engineering master prompt.
 - **Primary document:** `AI_MASTER_PROMPT.md` — Version 1.1.
+- **Review correction:** REV-01 through REV-05 applied on the same feature branch; final acceptance remains pending explicit user decision.
 - **Compatibility files:** `AI_ROLE.md` and `AI_ROLE_BACKEND.md` remain as pointers to the relevant sections of the Master Prompt.
 - **Governance requirements:** MP-01 through MP-07 are incorporated.
 - **Authority:** Explicitly approved user decisions and approved product/domain requirements remain higher authority for the decisions they cover.
