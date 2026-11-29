@@ -1,0 +1,35 @@
+.sidebar-tabs{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--border)}
+.sidebar-tabs .tab{flex:1}
+.sidebar-tabs .tab[aria-pressed="true"]{color:var(--green);background:color-mix(in srgb,var(--green) 12%,var(--surface))}
+.section-toolbar{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 8px}
+.section-toolbar strong{font-size:13px}
+.section-toolbar button,.contact-action{border:0;border-radius:8px;padding:7px 10px;background:var(--surface-soft);color:var(--green);font-size:12px;cursor:pointer}
+.contact-list{flex:1;min-height:0;overflow-y:auto}
+.contact-item{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--border)}
+.contact-item__main{flex:1;min-width:0;border:0;background:transparent;text-align:left;cursor:pointer}
+.contact-item__main strong,.contact-item__main span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.contact-item__main strong{font-size:13px;font-weight:600}
+.contact-item__main span{margin-top:4px;color:var(--muted);font-size:11px}
+.contact-item__actions{display:flex;gap:4px}
+.contact-item__actions button,.favorite-toggle{width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer}
+.contact-item__actions button:hover,.favorite-toggle:hover{background:var(--hover)}
+.favorite-toggle.is-favorite{color:#d39a20}
+.chat-item__main{display:flex;flex:1;min-width:0;gap:12px;align-items:center;border:0;background:transparent;text-align:left;cursor:pointer}
+.chat-item__favorite{border:0;background:transparent;color:var(--muted);font-size:17px;cursor:pointer}
+.chat-item__favorite.is-favorite{color:#d39a20}
+.chat-item__meta{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+.unread-dot{width:8px;height:8px;border-radius:50%;background:var(--green-bright)}
+.local-message-notice{padding:6px 12px;background:color-mix(in srgb,#e5b94b 18%,var(--surface));color:var(--muted);text-align:center;font-size:10px}
+.contact-dialog{width:min(100% - 28px,440px);max-height:85dvh;padding:0;border:1px solid var(--border);border-radius:16px;background:var(--surface);color:var(--text);box-shadow:0 24px 80px #0004}
+.contact-dialog::backdrop{background:#071b18a6;backdrop-filter:blur(3px)}
+.contact-dialog__header{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid var(--border);font-weight:700}
+.contact-form{display:grid;gap:12px;padding:16px;overflow:auto}
+.contact-form label{display:grid;gap:6px;color:var(--muted);font-size:12px}
+.contact-form input,.contact-form textarea{width:100%;min-height:40px;padding:9px 11px;border:1px solid var(--border);border-radius:8px;background:var(--surface-soft);color:var(--text);font:inherit;font-size:13px}
+.contact-form textarea{min-height:76px;resize:vertical}
+.contact-form__actions{display:flex;justify-content:flex-end;gap:8px;padding-top:4px}
+.contact-form__actions button{border:0;border-radius:9px;padding:10px 14px;cursor:pointer}
+.contact-form__cancel{background:var(--surface-soft)}
+.contact-form__save{background:var(--green);color:#fff}
+.empty-state{padding:22px 16px;color:var(--muted);text-align:center;font-size:12px;line-height:1.5}
+@media(min-width:761px){.app-shell{flex-direction:column!important}.sidebar{width:100%;flex:1 1 auto;border-right:0}.conversation{display:none}.conversation.has-active-chat{display:flex}.sidebar.is-hidden-mobile{display:none}}
