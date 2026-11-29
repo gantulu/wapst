@@ -1,5 +1,6 @@
 import { demoChats } from "../features/chats/demo-data.js";
 import { isBackendConfigured } from "../core/config.js";
+import { openSettings } from "../features/settings/settings-panel.js";
 import { registerServiceWorker } from "./pwa.js";
 import { installZoomGuard } from "./zoom-guard.js";
 const $ = (selector) => document.querySelector(selector);
@@ -48,7 +49,7 @@ $("#theme-toggle").addEventListener("click",()=>{
   const next=document.documentElement.dataset.theme==="dark"?"light":"dark";
   document.documentElement.dataset.theme=next; localStorage.setItem("wapst-theme",next);
 });
-$("#settings-button").addEventListener("click",()=>window.alert("Pengaturan backend belum tersedia pada rilis foundation."));
+$("#settings-button").addEventListener("click",()=>openSettings({ backendConfigured: isBackendConfigured }));
 $("#composer").addEventListener("submit",e=>e.preventDefault());
 const savedTheme=localStorage.getItem("wapst-theme");
 if(savedTheme==="light"||savedTheme==="dark") document.documentElement.dataset.theme=savedTheme;
