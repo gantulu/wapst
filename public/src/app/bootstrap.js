@@ -1,6 +1,6 @@
 import { demoChats as seedChats } from "../features/chats/demo-data.js";
 import { isBackendConfigured } from "../core/config.js";
-import { listContacts, saveContact, deleteContact, toggleContactFavorite } from "../features/contacts/contact-store.js";
+import { listContacts, saveContact, deleteContact } from "../features/contacts/contact-store.js";
 import { openSettings } from "../features/settings/settings-panel.js";
 import { registerServiceWorker } from "./pwa.js";
 import { installZoomGuard } from "./zoom-guard.js";
@@ -13,15 +13,12 @@ const readJSON = (key, fallback) => {
 };
 const clone = value => JSON.parse(JSON.stringify(value));
 const chats = clone(seedChats).map(chat => ({ ...chat, unread: chat.id === "demo-2" }));
-const persistedChats = readJSON(STORAGE.chats, null);
+const persistedChats = readJSON(STORAGE.chats, []);
 if (Array.isArray(persistedChats)) {
   for (const saved of persistedChats) {
     const current = chats.find(item => item.id === saved.id);
-    if (current && Array.isArray(saved.messages)) {
-      current.messages = saved.messages;
-      current.preview = saved.preview ?? current.preview;
-      current.time = saved.time ?? current.time;
-    }
+    if (current) Object.assign(current, saved, { messages: Array.isArray(saved.messages) ? saved.messages : current.messages });
+    else if (saved.id && saved.name && Array.isArray(saved.messages)) chats.push(saved);
   }
 }
 const favorites = new Set(readJSON(STORAGE.favorites, ["demo-1"]));
@@ -31,7 +28,7 @@ let activeFilter = "all";
 let searchQuery = "";
 
 const chatList = $("#chat-list");
-const contactList = $("#contact-list");
+const contactList = $("#contacts-view");
 const sidebar = $("#sidebar");
 const messageArea = $("#message-area");
 const messageList = $("#message-list");
@@ -41,7 +38,7 @@ const messageInput = $("#message-input");
 const sendButton = $(".send-button");
 
 function persistChats() {
-  localStorage.setItem(STORAGE.chats, JSON.stringify(chats.map(({ id, messages, preview, time }) => ({ id, messages, preview, time }))));
+  localStorage.setItem(STORAGE.chats, JSON.stringify(chats));
   localStorage.setItem(STORAGE.favorites, JSON.stringify([...favorites]));
 }
 function formatTime(date = new Date()) {
@@ -79,8 +76,7 @@ function renderChats() {
     const content = safeText("span", "chat-item-content");
     const top = safeText("span", "chat-item-top");
     top.append(safeText("strong", "", chat.name), safeText("time", "", chat.time || ""));
-    const preview = safeText("span", "chat-preview", chat.preview || "Belum ada pesan");
-    content.append(top, preview);
+    content.append(top, safeText("span", "chat-preview", chat.preview || "Belum ada pesan"));
     main.append(avatar, content);
     main.addEventListener("click", () => selectChat(chat.id));
     const meta = safeText("span", "chat-item__meta");
@@ -113,13 +109,16 @@ function renderContacts() {
     main.addEventListener("click", () => openContactChat(contact));
     const actions = safeText("div", "contact-item__actions");
     const edit = safeText("button", "", "Edit");
-    edit.type = "button"; edit.setAttribute("aria-label", "Edit " + contact.name);
+    edit.type = "button";
+    edit.setAttribute("aria-label", "Edit " + contact.name);
     edit.addEventListener("click", () => showContactDialog(contact));
     const remove = safeText("button", "", "Hapus");
-    remove.type = "button"; remove.setAttribute("aria-label", "Hapus " + contact.name);
+    remove.type = "button";
+    remove.setAttribute("aria-label", "Hapus " + contact.name);
     remove.addEventListener("click", () => {
       if (!window.confirm("Hapus kontak " + contact.name + " dari penyimpanan lokal?")) return;
-      deleteContact(contact.id); renderContacts();
+      deleteContact(contact.id);
+      renderContacts();
     });
     actions.append(edit, remove);
     item.append(main, actions);
@@ -149,6 +148,7 @@ function selectChat(id) {
   messageInput.disabled = false;
   sendButton.disabled = false;
   messageInput.placeholder = "Tulis pesan (simulasi lokal)";
+  $("#local-message-notice").hidden = false;
   renderMessages(chat);
   renderChats();
   persistChats();
@@ -162,7 +162,6 @@ function openContactChat(contact) {
       id: "local-" + contact.id,
       name: contact.name,
       phone: contact.phone,
-      initials: initials(contact.name),
       color: "mint",
       preview: "Percakapan lokal baru",
       time: formatTime(),
@@ -172,7 +171,6 @@ function openContactChat(contact) {
     chats.unshift(chat);
     persistChats();
   }
-  activeSection = "chats";
   setSection("chats");
   selectChat(chat.id);
 }
@@ -197,11 +195,11 @@ function showContactDialog(contact = null) {
   const header = safeText("header", "contact-dialog__header");
   header.append(safeText("strong", "", contact ? "Edit kontak" : "Tambah kontak"));
   const close = safeText("button", "icon-button", "×");
-  close.type = "button"; close.setAttribute("aria-label", "Tutup");
+  close.type = "button";
+  close.setAttribute("aria-label", "Tutup");
   close.addEventListener("click", () => dialog.close());
   header.append(close);
   const form = safeText("form", "contact-form");
-  form.method = "dialog";
   const fields = [
     ["name", "Nama", contact?.name ?? "", "text"],
     ["phone", "Nomor WhatsApp", contact?.phone ?? "", "tel"],
@@ -210,26 +208,35 @@ function showContactDialog(contact = null) {
   for (const [name, label, value, type] of fields) {
     const wrapper = safeText("label", "", label);
     const input = safeText("input");
-    input.name = name; input.type = type; input.value = value; input.required = name !== "email";
+    input.name = name;
+    input.type = type;
+    input.value = value;
+    input.required = name !== "email";
     if (name === "phone") input.placeholder = "+628...";
-    wrapper.append(input); form.append(wrapper);
+    wrapper.append(input);
+    form.append(wrapper);
   }
   const notesLabel = safeText("label", "", "Catatan (opsional)");
   const notes = safeText("textarea");
-  notes.name = "notes"; notes.value = contact?.notes ?? "";
-  notesLabel.append(notes); form.append(notesLabel);
+  notes.name = "notes";
+  notes.value = contact?.notes ?? "";
+  notesLabel.append(notes);
+  form.append(notesLabel);
   const actions = safeText("div", "contact-form__actions");
   const cancel = safeText("button", "contact-form__cancel", "Batal");
-  cancel.type = "button"; cancel.addEventListener("click", () => dialog.close());
+  cancel.type = "button";
+  cancel.addEventListener("click", () => dialog.close());
   const save = safeText("button", "contact-form__save", "Simpan kontak");
   save.type = "submit";
-  actions.append(cancel, save); form.append(actions);
+  actions.append(cancel, save);
+  form.append(actions);
   form.addEventListener("submit", event => {
     event.preventDefault();
     const data = Object.fromEntries(new FormData(form).entries());
     try {
       saveContact({ ...data, id: contact?.id });
-      dialog.close(); renderContacts();
+      dialog.close();
+      renderContacts();
     } catch (error) {
       window.alert(error.message);
     }
@@ -278,8 +285,9 @@ composer.addEventListener("submit", event => {
   chat.preview = text;
   chat.time = message.time;
   messageInput.value = "";
-  renderMessages(chat); renderChats(); persistChats();
-  $("#local-message-notice").hidden = false;
+  renderMessages(chat);
+  renderChats();
+  persistChats();
 });
 const savedTheme = localStorage.getItem("wapst-theme");
 if (savedTheme === "light" || savedTheme === "dark") document.documentElement.dataset.theme = savedTheme;
