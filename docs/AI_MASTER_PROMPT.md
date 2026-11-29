@@ -557,3 +557,20 @@ At the start of a new WAPST task:
 7. Report the next required decision or approval gate.
 
 **This Master Prompt V1.1 is the consolidated AI engineering instruction baseline for WAPST. It does not authorize any implementation by itself.**
+
+
+---
+
+## 19. Master Prompt V1.1 requirement traceability (MP-01–MP-07)
+
+| Requirement ID | Approved requirement | Consolidated sections | Enforcement rule |
+|---|---|---|---|
+| MP-01 | Dynamic Repository Context | 9, 18 | Re-audit current repository, branch, files, and evidence for each repository-dependent task; historical snapshots are not current proof. |
+| MP-02 | Mobile-only Enforcement | 3, 4.3, 13, 16 | Maintain mobile-only single-column alternate-screen UX; no desktop two-pane layout, desktop sidebar, or desktop product breakpoint. |
+| MP-03 | Operator Authorization Gate | 6, 4.6, 5.4, 5.7, 8 | Do not expose private data, media, Realtime, or outbound sending until an approved server-enforced operator authorization and abuse-prevention model exists. |
+| MP-04 | Webhook Reliability | 7, 5.6, 13 | Verify signature before parsing, enforce byte-bounded request size, define stable event identity, idempotent receipt, processing lifecycle, retries, recovery, and safe observability. |
+| MP-05 | Database Source of Truth | 5.3, 5.4, 8.3, 14 | Treat SQL migrations as schema implementation source of truth; audit constraints, indexes, foreign keys, RLS, grants, JSONB, triggers, Storage, and Realtime separately. |
+| MP-06 | Verification Evidence | 11, 13, 17 | Report verification by layer with Passed, Failed, Not Run, Blocked, or Not Applicable and retain target/environment/evidence details. |
+| MP-07 | Change Governance | 1, 10, 12, 16, 18 | Default to read-only; requirement approval, plan approval, implementation, merge, and deployment are separate authorization gates. |
+
+All seven requirement IDs are approved and locked. This traceability table records their placement in the consolidated prompt; it does not independently authorize implementation beyond the scope explicitly approved by the user.
