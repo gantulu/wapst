@@ -7,7 +7,7 @@ Approved and locked. Execution baseline: Vanilla JavaScript + PWA. Target branch
 | 00 | Repository & Environment Foundation | Repository scaffold implemented; external settings not reconfigured |
 | 01 | Product & Technical Requirements | Baseline docs created; detailed API/security decisions remain |
 | 02 | System Architecture & API Contract | Initial architecture/contract documented; operator authorization gate open |
-| 03 | Frontend Foundation | Responsive frontend shell implemented; browser QA pending |
+| 03 | Frontend Foundation | Vanilla JS conversation list, chat preview, local-only composer, contact CRUD, theme/settings implemented; browser QA pending |
 | 04 | Backend Foundation | Migration and function config source created; remote migration not applied |
 | 05 | Meta WhatsApp Cloud API Integration | Webhook verification/receipt foundation created; normalization and outbound send blocked |
 | 06 | Frontend-Backend Integration | Not complete; no authorized private-data API contract |
