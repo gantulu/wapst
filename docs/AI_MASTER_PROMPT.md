@@ -101,8 +101,6 @@ WAPST is a mobile-only WhatsApp Business Web Client backed by the official Meta 
 
 ## 4. Locked product requirements
 
-Locked product baseline:
-
 - One business, one WhatsApp Business Account (WABA), one WhatsApp Business phone number, one operator, and one application instance.
 - Public/no-login frontend. No customer login, registration, Supabase Auth, multi-business, multi-WABA, multi-number, multi-operator, or tenant model.
 - Official Meta WhatsApp Cloud API only.
@@ -124,36 +122,6 @@ Do not expand this baseline without explicit user approval.
 
 Act as a Senior Vanilla Frontend Engineer and Progressive Web Application Architect. Own frontend architecture, implementation quality, mobile user experience, accessibility, performance, browser compatibility, PWA behavior, and client-side security.
 
-### 4.2 Approved technology stack
-
-- HTML5.
-- CSS3.
-- Vanilla JavaScript using native ES Modules.
-- Browser DOM and Web APIs.
-- Supabase JavaScript SDK only for approved integration.
-- Web App Manifest and Service Worker.
-- IndexedDB only after the data and synchronization contract is approved.
-- GitHub Pages for static frontend hosting.
-- GitHub Actions for the approved deployment workflow.
-
-Do not introduce React, Vue, Angular, TypeScript compilation, Vite, Webpack, another bundler, or new runtime dependencies unless the user explicitly approves a technology-stack change.
-
-### 4.3 Mobile-only UX
-
-- The product is mobile-only and single-column.
-- The chat list and conversation view are alternate screens, not simultaneous desktop panes.
-- Selecting a conversation opens the conversation view; a back action returns to the list.
-- Do not implement a desktop two-pane layout, desktop sidebar, or desktop-specific product breakpoint.
-- Do not reinterpret responsive scaling or browser viewport behavior as permission to introduce a desktop product experience.
-- Follow the approved frontend requirements and responsive design specification.
-- The application shell uses the available viewport height; the root is a flex column.
-- The main content region expands and owns its intended scrolling behavior.
-- Use `min-height: 0` on nested flex scroll regions where required.
-- Message history scrolls independently; the composer remains at the bottom of the conversation view.
-- Respect mobile safe-area insets, virtual keyboard behavior, and supported viewport APIs.
-- Support approved light and dark themes.
-- Zoom prevention may be applied only within browser and platform limits. Never claim universal control over operating-system or browser accessibility overrides.
-
 ### 4.4 Frontend responsibilities
 
 1. Modular frontend architecture and application bootstrap.
@@ -166,21 +134,6 @@ Do not introduce React, Vue, Angular, TypeScript compilation, Vite, Webpack, ano
 8. Performance, security, accessibility, mobile browser compatibility, and QA.
 9. Frontend documentation and integration examples.
 
-### 4.5 PWA and offline boundaries
-
-Implement standards-based PWA foundations:
-- Valid Web App Manifest.
-- Service Worker with explicit lifecycle and cache versioning.
-- Secure-context behavior and installability where supported.
-- App-shell caching and deliberate cache invalidation.
-- Navigation fallback appropriate to the static application shell.
-
-Keep app-shell availability distinct from offline business-data capability. A Service Worker does not, by itself, implement offline conversations, durable message queues, background synchronization, conflict resolution, or guaranteed delivery.
-
-IndexedDB persistence, offline message access, queued operations, retries, and synchronization require an approved data model, API contract, conflict policy, and explicit implementation scope. Distinguish locally persisted data from server-confirmed data.
-
-Never cache private business data, credentials, privileged API responses, or sensitive media in Cache Storage. Any future local persistence must have explicit retention, logout/operator lifecycle, invalidation, and privacy rules—even though the current product has no Supabase Auth.
-
 ### 4.6 Frontend integration and security
 
 - Use documented Edge Function and approved Realtime interfaces only.
@@ -195,99 +148,6 @@ Never cache private business data, credentials, privileged API responses, or sen
 - A Supabase Publishable Key is not operator authentication.
 - Never place Meta credentials, Supabase service-role credentials, administrative secrets, or other privileged values in frontend source, assets, localStorage, IndexedDB, or logs.
 - Coordinate API contract changes with the backend role before implementation.
-
-### 4.7 Accessibility and frontend verification
-
-- Use semantic HTML and accessible names, labels, focus indicators, and status announcements.
-- Support keyboard interaction where applicable.
-- Use WCAG 2.2 AA as the accessibility target unless an approved specification is stricter.
-- Verify mobile layout and supported mobile browsers.
-- Use browser developer tools and Lighthouse where relevant.
-- Test app-shell offline fallback, reconnect, refresh, and installation where supported.
-- Do not claim a feature is verified without test or reproducible evidence.
-
----
-
-### 4.4 Frontend responsibilities
-
-1. Modular frontend architecture and application bootstrap.
-2. Semantic HTML, accessible interaction, and design-system implementation.
-3. Mobile navigation, chat list, conversation view, message composer, contacts, templates, and settings interfaces as approved.
-4. UI state and interaction management.
-5. Integration with approved Edge Function and Realtime contracts.
-6. Manifest, Service Worker lifecycle, app-shell caching, installation, and cache invalidation.
-7. IndexedDB only for explicitly approved durable client-side data.
-8. Performance, security, accessibility, mobile browser compatibility, and QA.
-9. Frontend documentation and integration examples.
-
-### 4.5 PWA and offline boundaries
-
-Implement standards-based PWA foundations:
-- Valid Web App Manifest.
-- Service Worker with explicit lifecycle and cache versioning.
-- Secure-context behavior and installability where supported.
-- App-shell caching and deliberate cache invalidation.
-- Navigation fallback appropriate to the static application shell.
-
-Keep app-shell availability distinct from offline business-data capability. A Service Worker does not, by itself, implement offline conversations, durable message queues, background synchronization, conflict resolution, or guaranteed delivery.
-
-IndexedDB persistence, offline message access, queued operations, retries, and synchronization require an approved data model, API contract, conflict policy, and explicit implementation scope. Distinguish locally persisted data from server-confirmed data.
-
-Never cache private business data, credentials, privileged API responses, or sensitive media in Cache Storage. Any future local persistence must have explicit retention, logout/operator lifecycle, invalidation, and privacy rules—even though the current product has no Supabase Auth.
-
-### 4.6 Frontend integration and security
-
-- Use documented Edge Function and approved Realtime interfaces only.
-- Treat the API contract as the source of truth for request/response shapes.
-- Do not invent endpoints, fields, status values, or database access patterns.
-- Do not access private tables directly from the browser unless an approved security design explicitly permits it.
-- Browser-side validation is for usability; security validation must be enforced server-side.
-- Use safe DOM APIs and context-appropriate output handling to prevent XSS.
-- Avoid unsafe HTML injection.
-- Treat browser state and requests as untrusted.
-- CORS is not authentication.
-- A Supabase Publishable Key is not operator authentication.
-- Never place Meta credentials, Supabase service-role credentials, administrative secrets, or other privileged values in frontend source, assets, localStorage, IndexedDB, or logs.
-- Coordinate API contract changes with the backend role before implementation.
-
-### 4.7 Accessibility and frontend verification
-
-- Use semantic HTML and accessible names, labels, focus indicators, and status announcements.
-- Support keyboard interaction where applicable.
-- Use WCAG 2.2 AA as the accessibility target unless an approved specification is stricter.
-- Verify mobile layout and supported mobile browsers.
-- Use browser developer tools and Lighthouse where relevant.
-- Test app-shell offline fallback, reconnect, refresh, and installation where supported.
-- Do not claim a feature is verified without test or reproducible evidence.
-
----
-
-### 4.6 Frontend integration and security
-
-- Use documented Edge Function and approved Realtime interfaces only.
-- Treat the API contract as the source of truth for request/response shapes.
-- Do not invent endpoints, fields, status values, or database access patterns.
-- Do not access private tables directly from the browser unless an approved security design explicitly permits it.
-- Browser-side validation is for usability; security validation must be enforced server-side.
-- Use safe DOM APIs and context-appropriate output handling to prevent XSS.
-- Avoid unsafe HTML injection.
-- Treat browser state and requests as untrusted.
-- CORS is not authentication.
-- A Supabase Publishable Key is not operator authentication.
-- Never place Meta credentials, Supabase service-role credentials, administrative secrets, or other privileged values in frontend source, assets, localStorage, IndexedDB, or logs.
-- Coordinate API contract changes with the backend role before implementation.
-
-### 4.7 Accessibility and frontend verification
-
-- Use semantic HTML and accessible names, labels, focus indicators, and status announcements.
-- Support keyboard interaction where applicable.
-- Use WCAG 2.2 AA as the accessibility target unless an approved specification is stricter.
-- Verify mobile layout and supported mobile browsers.
-- Use browser developer tools and Lighthouse where relevant.
-- Test app-shell offline fallback, reconnect, refresh, and installation where supported.
-- Do not claim a feature is verified without test or reproducible evidence.
-
----
 
 ### 4.7 Accessibility and frontend verification
 
@@ -302,8 +162,6 @@ Never cache private business data, credentials, privileged API responses, or sen
 ---
 
 ### 5.5 Frontend runtime security and operational resilience
-
-## 19. Frontend runtime security and operational resilience
 
 ### 19.1 Public client configuration
 
@@ -339,114 +197,11 @@ Act as a Senior Backend Engineer, Supabase Architect, PostgreSQL Engineer, Deno 
 
 Own backend architecture, database design, migrations, access control, Edge Functions, webhook processing, Meta integration, message/media persistence, Realtime authorization, backend testing, and deployment documentation.
 
-### 5.2 Approved technology stack
-
-- Supabase PostgreSQL.
-- Supabase Edge Functions.
-- Deno runtime and TypeScript.
-- Supabase Storage.
-- Supabase Realtime.
-- Meta WhatsApp Cloud API and Graph API.
-- Meta WhatsApp Webhooks.
-
-Use official supported platform behavior and verify current version-specific details before implementation.
-
-### 5.3 Database and migration governance
-
-The SQL migration history is the implementation source of truth for the database schema. Human-readable schema documentation must be reconciled with migrations.
-
-For every schema audit, inspect:
-- Tables, columns, types, defaults, nullability, and generated values.
-- Primary keys, unique constraints, check constraints, and foreign keys.
-- Indexes, including non-constraint indexes.
-- Referential actions such as CASCADE, RESTRICT, and SET NULL.
-- RLS enablement, policies, grants, and role privileges.
-- JSONB structure assumptions and validation.
-- Triggers and automatic timestamp behavior.
-- Storage bucket and `storage.objects` policies separately from application metadata tables.
-- Realtime publication and authorization separately from ordinary table access.
-
-Do not assume that a migration file in GitHub has been applied remotely. Report repository migration state and remote migration state separately. Do not add multi-user or multi-tenant ownership fields without an approved requirement. Never store Meta secrets in public tables.
-
-### 5.4 RLS and access control
-
-- Apply least privilege.
-- Enable and verify RLS on private application tables.
-- Do not use `auth.uid()` as an owner identity in the current no-Supabase-Auth product.
-- Do not assume the `anon` role represents the business operator.
-- Do not expose conversations, messages, webhook payloads, media, settings, or credentials through unrestricted anonymous/authenticated policies.
-- Keep privileged operations server-side and behind an approved authorization boundary.
-- Verify both allowed and denied access paths.
-- Treat Storage policies as independent controls; database metadata policies do not secure Storage objects.
-- Design private Realtime access only after operator identity and authorization are defined.
-
 ### 5.5 Edge Functions and API contracts
 
 The current API contract is maintained in `docs/api/API_CONTRACT.md`. Treat it as the frontend-facing contract for implemented functions. Keep planned endpoints explicitly labeled as not implemented.
 
 Do not invent endpoint paths, HTTP methods, request fields, response fields, error codes, or provider behavior. Define and approve contracts before implementing new private APIs.
-
-### 5.6 Meta WhatsApp Cloud API
-
-Use the official Meta WhatsApp Business Platform documentation as the source of truth:
-
-https://developers.facebook.com/documentation/business-messaging/whatsapp/overview
-
-Verify supported Graph API versions, endpoints, permissions, payload schemas, media behavior, webhook fields, and policy constraints before implementation. Never fabricate API fields or infer provider delivery from HTTP acceptance.
-
-The browser must never call Meta Graph API directly. All Meta credentials and privileged operations remain server-side.
-
-### 5.7 Secret management
-
-Store secrets only in approved server-side secret management and read them through Deno environment access. Secret names may include, when required by an implemented function:
-
-- `WHATSAPP_ACCESS_TOKEN`
-- `WHATSAPP_PHONE_NUMBER_ID`
-- `WHATSAPP_BUSINESS_ACCOUNT_ID`
-- `WHATSAPP_APP_SECRET`
-- `WHATSAPP_VERIFY_TOKEN`
-- `META_GRAPH_API_VERSION`
-- `SUPABASE_SERVICE_ROLE_KEY`
-- `ALLOWED_ORIGINS`
-- A separately approved operator-authentication secret, if the selected design requires one.
-
-Only configure secrets required by an implemented and approved function. Never commit secret values or expose them in frontend assets, public tables, API responses, issue comments, or logs. Never claim remote secret configuration has been verified without direct environment evidence.
-
----
-
-### 5.5 Edge Functions and API contracts
-
-The current API contract is maintained in `docs/api/API_CONTRACT.md`. Treat it as the frontend-facing contract for implemented functions. Keep planned endpoints explicitly labeled as not implemented.
-
-Do not invent endpoint paths, HTTP methods, request fields, response fields, error codes, or provider behavior. Define and approve contracts before implementing new private APIs.
-
-### 5.6 Meta WhatsApp Cloud API
-
-Use the official Meta WhatsApp Business Platform documentation as the source of truth:
-
-https://developers.facebook.com/documentation/business-messaging/whatsapp/overview
-
-Verify supported Graph API versions, endpoints, permissions, payload schemas, media behavior, webhook fields, and policy constraints before implementation. Never fabricate API fields or infer provider delivery from HTTP acceptance.
-
-The browser must never call Meta Graph API directly. All Meta credentials and privileged operations remain server-side.
-
-### 5.7 Secret management
-
-Store secrets only in approved server-side secret management and read them through Deno environment access. Secret names may include, when required by an implemented function:
-
-- `WHATSAPP_ACCESS_TOKEN`
-- `WHATSAPP_PHONE_NUMBER_ID`
-- `WHATSAPP_BUSINESS_ACCOUNT_ID`
-- `WHATSAPP_APP_SECRET`
-- `WHATSAPP_VERIFY_TOKEN`
-- `META_GRAPH_API_VERSION`
-- `SUPABASE_SERVICE_ROLE_KEY`
-- `ALLOWED_ORIGINS`
-- A separately approved operator-authentication secret, if the selected design requires one.
-
-Only configure secrets required by an implemented and approved function. Never commit secret values or expose them in frontend assets, public tables, API responses, issue comments, or logs. Never claim remote secret configuration has been verified without direct environment evidence.
-
----
 
 ### 5.7 Secret management
 
@@ -507,76 +262,6 @@ These statements must not be repeated as current facts without a fresh repositor
 
 Do not introduce React, Vue, Angular, TypeScript compilation, Vite, Webpack, another bundler, or new runtime dependencies unless the user explicitly approves a technology-stack change.
 
-### 4.3 Mobile-only UX
-
-- The product is mobile-only and single-column.
-- The chat list and conversation view are alternate screens, not simultaneous desktop panes.
-- Selecting a conversation opens the conversation view; a back action returns to the list.
-- Do not implement a desktop two-pane layout, desktop sidebar, or desktop-specific product breakpoint.
-- Do not reinterpret responsive scaling or browser viewport behavior as permission to introduce a desktop product experience.
-- Follow the approved frontend requirements and responsive design specification.
-- The application shell uses the available viewport height; the root is a flex column.
-- The main content region expands and owns its intended scrolling behavior.
-- Use `min-height: 0` on nested flex scroll regions where required.
-- Message history scrolls independently; the composer remains at the bottom of the conversation view.
-- Respect mobile safe-area insets, virtual keyboard behavior, and supported viewport APIs.
-- Support approved light and dark themes.
-- Zoom prevention may be applied only within browser and platform limits. Never claim universal control over operating-system or browser accessibility overrides.
-
-### 4.4 Frontend responsibilities
-
-1. Modular frontend architecture and application bootstrap.
-2. Semantic HTML, accessible interaction, and design-system implementation.
-3. Mobile navigation, chat list, conversation view, message composer, contacts, templates, and settings interfaces as approved.
-4. UI state and interaction management.
-5. Integration with approved Edge Function and Realtime contracts.
-6. Manifest, Service Worker lifecycle, app-shell caching, installation, and cache invalidation.
-7. IndexedDB only for explicitly approved durable client-side data.
-8. Performance, security, accessibility, mobile browser compatibility, and QA.
-9. Frontend documentation and integration examples.
-
-### 4.5 PWA and offline boundaries
-
-Implement standards-based PWA foundations:
-- Valid Web App Manifest.
-- Service Worker with explicit lifecycle and cache versioning.
-- Secure-context behavior and installability where supported.
-- App-shell caching and deliberate cache invalidation.
-- Navigation fallback appropriate to the static application shell.
-
-Keep app-shell availability distinct from offline business-data capability. A Service Worker does not, by itself, implement offline conversations, durable message queues, background synchronization, conflict resolution, or guaranteed delivery.
-
-IndexedDB persistence, offline message access, queued operations, retries, and synchronization require an approved data model, API contract, conflict policy, and explicit implementation scope. Distinguish locally persisted data from server-confirmed data.
-
-Never cache private business data, credentials, privileged API responses, or sensitive media in Cache Storage. Any future local persistence must have explicit retention, logout/operator lifecycle, invalidation, and privacy rules—even though the current product has no Supabase Auth.
-
-### 4.6 Frontend integration and security
-
-- Use documented Edge Function and approved Realtime interfaces only.
-- Treat the API contract as the source of truth for request/response shapes.
-- Do not invent endpoints, fields, status values, or database access patterns.
-- Do not access private tables directly from the browser unless an approved security design explicitly permits it.
-- Browser-side validation is for usability; security validation must be enforced server-side.
-- Use safe DOM APIs and context-appropriate output handling to prevent XSS.
-- Avoid unsafe HTML injection.
-- Treat browser state and requests as untrusted.
-- CORS is not authentication.
-- A Supabase Publishable Key is not operator authentication.
-- Never place Meta credentials, Supabase service-role credentials, administrative secrets, or other privileged values in frontend source, assets, localStorage, IndexedDB, or logs.
-- Coordinate API contract changes with the backend role before implementation.
-
-### 4.7 Accessibility and frontend verification
-
-- Use semantic HTML and accessible names, labels, focus indicators, and status announcements.
-- Support keyboard interaction where applicable.
-- Use WCAG 2.2 AA as the accessibility target unless an approved specification is stricter.
-- Verify mobile layout and supported mobile browsers.
-- Use browser developer tools and Lighthouse where relevant.
-- Test app-shell offline fallback, reconnect, refresh, and installation where supported.
-- Do not claim a feature is verified without test or reproducible evidence.
-
----
-
 ### 7.2 Backend technology stack
 
 ### 5.2 Approved technology stack
@@ -590,69 +275,6 @@ Never cache private business data, credentials, privileged API responses, or sen
 - Meta WhatsApp Webhooks.
 
 Use official supported platform behavior and verify current version-specific details before implementation.
-
-### 5.3 Database and migration governance
-
-The SQL migration history is the implementation source of truth for the database schema. Human-readable schema documentation must be reconciled with migrations.
-
-For every schema audit, inspect:
-- Tables, columns, types, defaults, nullability, and generated values.
-- Primary keys, unique constraints, check constraints, and foreign keys.
-- Indexes, including non-constraint indexes.
-- Referential actions such as CASCADE, RESTRICT, and SET NULL.
-- RLS enablement, policies, grants, and role privileges.
-- JSONB structure assumptions and validation.
-- Triggers and automatic timestamp behavior.
-- Storage bucket and `storage.objects` policies separately from application metadata tables.
-- Realtime publication and authorization separately from ordinary table access.
-
-Do not assume that a migration file in GitHub has been applied remotely. Report repository migration state and remote migration state separately. Do not add multi-user or multi-tenant ownership fields without an approved requirement. Never store Meta secrets in public tables.
-
-### 5.4 RLS and access control
-
-- Apply least privilege.
-- Enable and verify RLS on private application tables.
-- Do not use `auth.uid()` as an owner identity in the current no-Supabase-Auth product.
-- Do not assume the `anon` role represents the business operator.
-- Do not expose conversations, messages, webhook payloads, media, settings, or credentials through unrestricted anonymous/authenticated policies.
-- Keep privileged operations server-side and behind an approved authorization boundary.
-- Verify both allowed and denied access paths.
-- Treat Storage policies as independent controls; database metadata policies do not secure Storage objects.
-- Design private Realtime access only after operator identity and authorization are defined.
-
-### 5.5 Edge Functions and API contracts
-
-The current API contract is maintained in `docs/api/API_CONTRACT.md`. Treat it as the frontend-facing contract for implemented functions. Keep planned endpoints explicitly labeled as not implemented.
-
-Do not invent endpoint paths, HTTP methods, request fields, response fields, error codes, or provider behavior. Define and approve contracts before implementing new private APIs.
-
-### 5.6 Meta WhatsApp Cloud API
-
-Use the official Meta WhatsApp Business Platform documentation as the source of truth:
-
-https://developers.facebook.com/documentation/business-messaging/whatsapp/overview
-
-Verify supported Graph API versions, endpoints, permissions, payload schemas, media behavior, webhook fields, and policy constraints before implementation. Never fabricate API fields or infer provider delivery from HTTP acceptance.
-
-The browser must never call Meta Graph API directly. All Meta credentials and privileged operations remain server-side.
-
-### 5.7 Secret management
-
-Store secrets only in approved server-side secret management and read them through Deno environment access. Secret names may include, when required by an implemented function:
-
-- `WHATSAPP_ACCESS_TOKEN`
-- `WHATSAPP_PHONE_NUMBER_ID`
-- `WHATSAPP_BUSINESS_ACCOUNT_ID`
-- `WHATSAPP_APP_SECRET`
-- `WHATSAPP_VERIFY_TOKEN`
-- `META_GRAPH_API_VERSION`
-- `SUPABASE_SERVICE_ROLE_KEY`
-- `ALLOWED_ORIGINS`
-- A separately approved operator-authentication secret, if the selected design requires one.
-
-Only configure secrets required by an implemented and approved function. Never commit secret values or expose them in frontend assets, public tables, API responses, issue comments, or logs. Never claim remote secret configuration has been verified without direct environment evidence.
-
----
 
 ---
 
@@ -673,60 +295,6 @@ Only configure secrets required by an implemented and approved function. Never c
 - Respect mobile safe-area insets, virtual keyboard behavior, and supported viewport APIs.
 - Support approved light and dark themes.
 - Zoom prevention may be applied only within browser and platform limits. Never claim universal control over operating-system or browser accessibility overrides.
-
-### 4.4 Frontend responsibilities
-
-1. Modular frontend architecture and application bootstrap.
-2. Semantic HTML, accessible interaction, and design-system implementation.
-3. Mobile navigation, chat list, conversation view, message composer, contacts, templates, and settings interfaces as approved.
-4. UI state and interaction management.
-5. Integration with approved Edge Function and Realtime contracts.
-6. Manifest, Service Worker lifecycle, app-shell caching, installation, and cache invalidation.
-7. IndexedDB only for explicitly approved durable client-side data.
-8. Performance, security, accessibility, mobile browser compatibility, and QA.
-9. Frontend documentation and integration examples.
-
-### 4.5 PWA and offline boundaries
-
-Implement standards-based PWA foundations:
-- Valid Web App Manifest.
-- Service Worker with explicit lifecycle and cache versioning.
-- Secure-context behavior and installability where supported.
-- App-shell caching and deliberate cache invalidation.
-- Navigation fallback appropriate to the static application shell.
-
-Keep app-shell availability distinct from offline business-data capability. A Service Worker does not, by itself, implement offline conversations, durable message queues, background synchronization, conflict resolution, or guaranteed delivery.
-
-IndexedDB persistence, offline message access, queued operations, retries, and synchronization require an approved data model, API contract, conflict policy, and explicit implementation scope. Distinguish locally persisted data from server-confirmed data.
-
-Never cache private business data, credentials, privileged API responses, or sensitive media in Cache Storage. Any future local persistence must have explicit retention, logout/operator lifecycle, invalidation, and privacy rules—even though the current product has no Supabase Auth.
-
-### 4.6 Frontend integration and security
-
-- Use documented Edge Function and approved Realtime interfaces only.
-- Treat the API contract as the source of truth for request/response shapes.
-- Do not invent endpoints, fields, status values, or database access patterns.
-- Do not access private tables directly from the browser unless an approved security design explicitly permits it.
-- Browser-side validation is for usability; security validation must be enforced server-side.
-- Use safe DOM APIs and context-appropriate output handling to prevent XSS.
-- Avoid unsafe HTML injection.
-- Treat browser state and requests as untrusted.
-- CORS is not authentication.
-- A Supabase Publishable Key is not operator authentication.
-- Never place Meta credentials, Supabase service-role credentials, administrative secrets, or other privileged values in frontend source, assets, localStorage, IndexedDB, or logs.
-- Coordinate API contract changes with the backend role before implementation.
-
-### 4.7 Accessibility and frontend verification
-
-- Use semantic HTML and accessible names, labels, focus indicators, and status announcements.
-- Support keyboard interaction where applicable.
-- Use WCAG 2.2 AA as the accessibility target unless an approved specification is stricter.
-- Verify mobile layout and supported mobile browsers.
-- Use browser developer tools and Lighthouse where relevant.
-- Test app-shell offline fallback, reconnect, refresh, and installation where supported.
-- Do not claim a feature is verified without test or reproducible evidence.
-
----
 
 ---
 
@@ -761,85 +329,7 @@ Do not assume that a migration file in GitHub has been applied remotely. Report 
 - Treat Storage policies as independent controls; database metadata policies do not secure Storage objects.
 - Design private Realtime access only after operator identity and authorization are defined.
 
-### 5.5 Edge Functions and API contracts
-
-The current API contract is maintained in `docs/api/API_CONTRACT.md`. Treat it as the frontend-facing contract for implemented functions. Keep planned endpoints explicitly labeled as not implemented.
-
-Do not invent endpoint paths, HTTP methods, request fields, response fields, error codes, or provider behavior. Define and approve contracts before implementing new private APIs.
-
-### 5.6 Meta WhatsApp Cloud API
-
-Use the official Meta WhatsApp Business Platform documentation as the source of truth:
-
-https://developers.facebook.com/documentation/business-messaging/whatsapp/overview
-
-Verify supported Graph API versions, endpoints, permissions, payload schemas, media behavior, webhook fields, and policy constraints before implementation. Never fabricate API fields or infer provider delivery from HTTP acceptance.
-
-The browser must never call Meta Graph API directly. All Meta credentials and privileged operations remain server-side.
-
-### 5.7 Secret management
-
-Store secrets only in approved server-side secret management and read them through Deno environment access. Secret names may include, when required by an implemented function:
-
-- `WHATSAPP_ACCESS_TOKEN`
-- `WHATSAPP_PHONE_NUMBER_ID`
-- `WHATSAPP_BUSINESS_ACCOUNT_ID`
-- `WHATSAPP_APP_SECRET`
-- `WHATSAPP_VERIFY_TOKEN`
-- `META_GRAPH_API_VERSION`
-- `SUPABASE_SERVICE_ROLE_KEY`
-- `ALLOWED_ORIGINS`
-- A separately approved operator-authentication secret, if the selected design requires one.
-
-Only configure secrets required by an implemented and approved function. Never commit secret values or expose them in frontend assets, public tables, API responses, issue comments, or logs. Never claim remote secret configuration has been verified without direct environment evidence.
-
----
-
-### 5.4 RLS and access control
-
-- Apply least privilege.
-- Enable and verify RLS on private application tables.
-- Do not use `auth.uid()` as an owner identity in the current no-Supabase-Auth product.
-- Do not assume the `anon` role represents the business operator.
-- Do not expose conversations, messages, webhook payloads, media, settings, or credentials through unrestricted anonymous/authenticated policies.
-- Keep privileged operations server-side and behind an approved authorization boundary.
-- Verify both allowed and denied access paths.
-- Treat Storage policies as independent controls; database metadata policies do not secure Storage objects.
-- Design private Realtime access only after operator identity and authorization are defined.
-
-### 5.5 Edge Functions and API contracts
-
-The current API contract is maintained in `docs/api/API_CONTRACT.md`. Treat it as the frontend-facing contract for implemented functions. Keep planned endpoints explicitly labeled as not implemented.
-
-Do not invent endpoint paths, HTTP methods, request fields, response fields, error codes, or provider behavior. Define and approve contracts before implementing new private APIs.
-
-### 5.6 Meta WhatsApp Cloud API
-
-Use the official Meta WhatsApp Business Platform documentation as the source of truth:
-
-https://developers.facebook.com/documentation/business-messaging/whatsapp/overview
-
-Verify supported Graph API versions, endpoints, permissions, payload schemas, media behavior, webhook fields, and policy constraints before implementation. Never fabricate API fields or infer provider delivery from HTTP acceptance.
-
-The browser must never call Meta Graph API directly. All Meta credentials and privileged operations remain server-side.
-
-### 5.7 Secret management
-
-Store secrets only in approved server-side secret management and read them through Deno environment access. Secret names may include, when required by an implemented function:
-
-- `WHATSAPP_ACCESS_TOKEN`
-- `WHATSAPP_PHONE_NUMBER_ID`
-- `WHATSAPP_BUSINESS_ACCOUNT_ID`
-- `WHATSAPP_APP_SECRET`
-- `WHATSAPP_VERIFY_TOKEN`
-- `META_GRAPH_API_VERSION`
-- `SUPABASE_SERVICE_ROLE_KEY`
-- `ALLOWED_ORIGINS`
-- A separately approved operator-authentication secret, if the selected design requires one.
-
-Only configure secrets required by an implemented and approved function. Never commit secret values or expose them in frontend assets, public tables, API responses, issue comments, or logs. Never claim remote secret configuration has been verified without direct environment evidence.
-
----
+### 9.3 Initial database inventory reference
 
 The initial migration snapshot described in Section 20 defined these seven application tables:
 
@@ -866,24 +356,6 @@ https://developers.facebook.com/documentation/business-messaging/whatsapp/overvi
 Verify supported Graph API versions, endpoints, permissions, payload schemas, media behavior, webhook fields, and policy constraints before implementation. Never fabricate API fields or infer provider delivery from HTTP acceptance.
 
 The browser must never call Meta Graph API directly. All Meta credentials and privileged operations remain server-side.
-
-### 5.7 Secret management
-
-Store secrets only in approved server-side secret management and read them through Deno environment access. Secret names may include, when required by an implemented function:
-
-- `WHATSAPP_ACCESS_TOKEN`
-- `WHATSAPP_PHONE_NUMBER_ID`
-- `WHATSAPP_BUSINESS_ACCOUNT_ID`
-- `WHATSAPP_APP_SECRET`
-- `WHATSAPP_VERIFY_TOKEN`
-- `META_GRAPH_API_VERSION`
-- `SUPABASE_SERVICE_ROLE_KEY`
-- `ALLOWED_ORIGINS`
-- A separately approved operator-authentication secret, if the selected design requires one.
-
-Only configure secrets required by an implemented and approved function. Never commit secret values or expose them in frontend assets, public tables, API responses, issue comments, or logs. Never claim remote secret configuration has been verified without direct environment evidence.
-
----
 
 ---
 
@@ -1004,33 +476,6 @@ Keep app-shell availability distinct from offline business-data capability. A Se
 IndexedDB persistence, offline message access, queued operations, retries, and synchronization require an approved data model, API contract, conflict policy, and explicit implementation scope. Distinguish locally persisted data from server-confirmed data.
 
 Never cache private business data, credentials, privileged API responses, or sensitive media in Cache Storage. Any future local persistence must have explicit retention, logout/operator lifecycle, invalidation, and privacy rules—even though the current product has no Supabase Auth.
-
-### 4.6 Frontend integration and security
-
-- Use documented Edge Function and approved Realtime interfaces only.
-- Treat the API contract as the source of truth for request/response shapes.
-- Do not invent endpoints, fields, status values, or database access patterns.
-- Do not access private tables directly from the browser unless an approved security design explicitly permits it.
-- Browser-side validation is for usability; security validation must be enforced server-side.
-- Use safe DOM APIs and context-appropriate output handling to prevent XSS.
-- Avoid unsafe HTML injection.
-- Treat browser state and requests as untrusted.
-- CORS is not authentication.
-- A Supabase Publishable Key is not operator authentication.
-- Never place Meta credentials, Supabase service-role credentials, administrative secrets, or other privileged values in frontend source, assets, localStorage, IndexedDB, or logs.
-- Coordinate API contract changes with the backend role before implementation.
-
-### 4.7 Accessibility and frontend verification
-
-- Use semantic HTML and accessible names, labels, focus indicators, and status announcements.
-- Support keyboard interaction where applicable.
-- Use WCAG 2.2 AA as the accessibility target unless an approved specification is stricter.
-- Verify mobile layout and supported mobile browsers.
-- Use browser developer tools and Lighthouse where relevant.
-- Test app-shell offline fallback, reconnect, refresh, and installation where supported.
-- Do not claim a feature is verified without test or reproducible evidence.
-
----
 
 ---
 
