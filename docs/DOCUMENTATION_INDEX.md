@@ -9,7 +9,7 @@
 
 This document is the entry point and governance reference for WAPST project documentation. It defines where to start, what each document governs, how conflicts are handled, and how requirement and implementation status must be represented.
 
-This index does not replace the detailed requirements, architecture, API, database, security, deployment, or test documents.
+This index does not replace the detailed requirements, architecture, API, database, security, deployment, or test documents. The consolidated [AI Engineering Master Prompt V1.1](AI_MASTER_PROMPT.md) is the single source for AI engineering roles and operating instructions; the legacy AI Role files are compatibility pointers.
 
 ## 1. How to use this documentation
 
@@ -24,7 +24,8 @@ Recommended reading order:
 7. [API Contract](api/API_CONTRACT.md), [Database Schema](database/DATABASE_SCHEMA.md), and [Security Architecture](security/SECURITY_ARCHITECTURE.md) — implementation contracts.
 8. [Deployment Guide](deployment/GITHUB_PAGES.md), [Roadmap](implementation/ROADMAP.md), and [Release Blockers](implementation/RELEASE_BLOCKERS.md) — delivery and operational status.
 9. [Test Plan](testing/TEST_PLAN.md) — verification strategy and evidence.
-10. [Frontend AI Role](AI_ROLE.md) and [Backend AI Role](AI_ROLE_BACKEND.md) — role-specific instructions for AI-assisted engineering.
+10. [WAPST Engineering Master Prompt V1.1](AI_MASTER_PROMPT.md) — consolidated AI engineering roles, governance, security gates, workflow, and verification.
+11. [Frontend AI Role](AI_ROLE.md) and [Backend AI Role](AI_ROLE_BACKEND.md) — compatibility pointers to the consolidated Master Prompt.
 
 For a focused task, read this index and then the relevant domain documents. Do not assume that reading an AI role document alone establishes product requirements or proves implementation status.
 
@@ -110,8 +111,9 @@ Document lifecycle status and feature implementation status are separate concept
 
 | Document | Primary responsibility | Source-of-truth boundary |
 |---|---|---|
-| `AI_ROLE.md` | Frontend AI role, workflow, and engineering responsibilities | AI operating instructions; subordinate to approved requirements |
-| `AI_ROLE_BACKEND.md` | Backend AI role and engineering responsibilities | AI operating instructions; subordinate to approved requirements |
+| `AI_MASTER_PROMPT.md` | Consolidated frontend/backend AI roles, workflow, security gates, and engineering governance | Single source for AI operating instructions; subordinate to approved requirements |
+| `AI_ROLE.md` | Compatibility pointer to the frontend sections of the Master Prompt | No independent normative authority |
+| `AI_ROLE_BACKEND.md` | Compatibility pointer to the backend sections of the Master Prompt | No independent normative authority |
 | `product/PRD.md` | Product goals, user needs, and product scope | Product intent |
 | `requirements/BASELINE.md` | Global project baseline and locked constraints | Global requirements |
 | `requirements/FRONTEND_REQUIREMENT.md` | Frontend functional and technical requirements | Frontend requirements |
@@ -228,3 +230,14 @@ The phase tracking above records the approved correction plan. It does not claim
 - **PWA boundary:** static app-shell caching is distinguished from offline business-data storage and synchronization.
 - **Source code, SQL migrations, Supabase remote configuration/secrets, GitHub Pages settings, and deployment:** Not changed by this phase.
 - **Verification:** Read-back verification is pending. No application tests or deployment were run because this phase changes documentation only.
+
+
+## 12. Master Prompt V1.1 consolidation record
+
+- **Change:** Consolidate the frontend and backend AI role instructions into one engineering master prompt.
+- **Primary document:** `AI_MASTER_PROMPT.md` — Version 1.1.
+- **Compatibility files:** `AI_ROLE.md` and `AI_ROLE_BACKEND.md` remain as pointers to the relevant sections of the Master Prompt.
+- **Governance requirements:** MP-01 through MP-07 are incorporated.
+- **Authority:** Explicitly approved user decisions and approved product/domain requirements remain higher authority for the decisions they cover.
+- **Scope:** Documentation only. No application source, SQL migrations, Edge Functions, Supabase remote configuration, GitHub Actions, Pages configuration, or deployment changes are included.
+- **Verification:** Record repository read-back, link, content, and scope checks in the implementation report for this change.
