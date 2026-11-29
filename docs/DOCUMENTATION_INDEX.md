@@ -112,7 +112,7 @@ Document lifecycle status and feature implementation status are separate concept
 
 | Document | Primary responsibility | Source-of-truth boundary |
 |---|---|---|
-| `AI_MASTER_PROMPT.md` | Consolidated frontend/backend AI roles, workflow, security gates, and engineering governance | Single source for AI operating instructions; subordinate to approved requirements; pending explicit acceptance while under review |
+| `AI_MASTER_PROMPT.md` | Consolidated frontend/backend AI roles, workflow, security gates, and engineering governance | Approved and locked single source for AI operating instructions; subordinate to approved requirements |
 | `AI_ROLE.md` | Compatibility pointer to the frontend sections of the Master Prompt | No independent normative authority |
 | `AI_ROLE_BACKEND.md` | Compatibility pointer to the backend sections of the Master Prompt | No independent normative authority |
 | `product/PRD.md` | Product goals, user needs, and product scope | Product intent |
@@ -237,7 +237,7 @@ The phase tracking above records the approved correction plan. It does not claim
 
 - **Change:** Consolidate the frontend and backend AI role instructions into one engineering master prompt.
 - **Primary document:** `AI_MASTER_PROMPT.md` — Version 1.1.
-- **Review correction:** REV-01 through REV-05 applied on the same feature branch; final acceptance remains pending explicit user decision.
+- **Review correction:** REV-01 through REV-05 applied and re-reviewed; Master Prompt V1.1 explicitly accepted and locked by the repository owner on 2026-11-29.
 - **Compatibility files:** `AI_ROLE.md` and `AI_ROLE_BACKEND.md` remain as pointers to the relevant sections of the Master Prompt.
 - **Governance requirements:** MP-01 through MP-07 are incorporated.
 - **Authority:** Explicitly approved user decisions and approved product/domain requirements remain higher authority for the decisions they cover.
