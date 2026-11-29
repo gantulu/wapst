@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "wapst-shell:" + new URL(self.registration.scope).pathname + ":";
-const CACHE_NAME = CACHE_PREFIX + "v2";
+const CACHE_NAME = CACHE_PREFIX + "v3";
 const LEGACY_CACHE_NAMES = ["wapst-shell-v1"];
 const APP_SHELL_PATHS = [
   "./",
@@ -9,19 +9,23 @@ const APP_SHELL_PATHS = [
   "./src/core/config.js",
   "./src/services/supabase.js",
   "./src/features/chats/demo-data.js",
+  "./src/features/contacts/contact-store.js",
+  "./src/features/settings/settings-panel.js",
   "./src/app/bootstrap.js",
   "./src/app/pwa.js",
   "./src/app/zoom-guard.js",
   "./src/styles/tokens.css",
-  "./src/styles/app.css"
+  "./src/styles/app.css",
+  "./src/styles/settings.css",
+  "./src/styles/features.css"
 ];
 const APP_SHELL_URL = new URL("./index.html", self.registration.scope).href;
 const API_PATH_PATTERNS = [
-  /\/functions\/v1\//,
-  /\/rest\/v1\//,
-  /\/storage\/v1\//,
-  /\/realtime\/v1\//,
-  /\/api\//
+  /\\/functions\\/v1\\//,
+  /\\/rest\\/v1\\//,
+  /\\/storage\\/v1\\//,
+  /\\/realtime\\/v1\\//,
+  /\\/api\\//
 ];
 function isApiRequest(url) { return API_PATH_PATTERNS.some(pattern => pattern.test(url.pathname)); }
 function isWithinScope(url) { return url.pathname.startsWith(new URL(self.registration.scope).pathname); }
